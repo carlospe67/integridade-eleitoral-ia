@@ -15,21 +15,18 @@ O projeto considera o conflito entre a auditabilidade pública dos resultados e 
 
 ## Objetivo geral
 
-Desenvolver um pipeline multimodal em Python que combine engenharia de atributos espaciais, detecção não supervisionada de anomalias e processamento de linguagem natural para analisar padrões eleitorais e relatos públicos, além de simular alternativas de agregação e privacidade na divulgação dos resultados.
+Desenvolver um pipeline em Python que combine engenharia de atributos espaciais e detecção não supervisionada de anomalias para analisar padrões eleitorais, além de simular alternativas de agregação e privacidade na divulgação dos resultados.
 
 ## Objetivos específicos
 
 1. Calcular indicadores de concentração de votos, comparecimento e variação histórica.
 2. Identificar outliers espaciais e temporais em dados eleitorais agregados.
-3. Classificar textos públicos em denúncia de coação, denúncia de compra de voto ou discussão política comum.
-4. Cruzar resultados estatísticos e sinais textuais em nível regional, respeitando limitações de cobertura e incerteza.
-5. Comparar a divulgação hipergranular com alternativas de agregação espacial e privacidade diferencial simulada.
-6. Produzir uma análise técnica, ética e jurídica com resultados reproduzíveis.
+3. Comparar a divulgação hipergranular com alternativas de agregação espacial e privacidade diferencial simulada.
+4. Produzir uma análise técnica e ética com resultados reproduzíveis.
 
 ## Perguntas de pesquisa
 
 - Quais combinações de concentração de votos, comparecimento e mudança histórica produzem os maiores escores de anomalia?
-- A proximidade espacial entre anomalias eleitorais e relatos públicos aparece acima do esperado por acaso?
 - Como preservar a auditabilidade da totalização sem expor desnecessariamente padrões locais vulneráveis à coação?
 
 ## Dados previstos
@@ -38,7 +35,6 @@ Desenvolver um pipeline multimodal em Python que combine engenharia de atributos
 - Histórico de eleições e perfil agregado do eleitorado, quando disponível.
 - Coordenadas ou endereços de locais de votação, com geocodificação documentada.
 - Bases públicas e acadêmicas sobre conflitos territoriais, quando licenciadas e metodologicamente compatíveis.
-- Relatórios e registros públicos oficiais, respeitando legislação, privacidade e direitos autorais.
 
 O projeto opera com dados eleitorais oficiais e conjuntos de dados locais anonimizados ou sintéticos.
 
@@ -58,21 +54,17 @@ Avaliação de métodos não supervisionados, começando por regras estatística
 
 - **Coação compatível (`coercion_compatible`):** 
   - **O que identifica:** Seções eleitorais que apresentam concentração extrema e espacialmente persistente de votos em um único candidato (`share_candidate` e `concentration_index` muito acima da média municipal), formando aglomerados espaciais do tipo *High-High*.
-  - **Justificativa estatística e política:** Na literatura de integridade eleitoral, a hiperconcentração de votos em territórios específicos — especialmente em áreas vulneráveis à influência territorial de grupos armados — é estudada como um indicador estatístico compatível com a restrição à pluralidade de escolha e controle territorial, sem afirmar causalidade direta. O modelo destaca essas seções para priorizar auditorias.
+  - **Justificativa estatística:** Na literatura de integridade eleitoral, a hiperconcentração de votos em territórios específicos — especialmente em áreas vulneráveis à influência territorial de grupos armados — é estudada como um indicador estatístico compatível com a restrição à pluralidade de escolha e controle territorial, sem afirmar causalidade direta. O modelo destaca essas seções para priorizar auditorias.
 
 - **Compra de votos compatível (`purchase_compatible`):**
   - **O que identifica:** Seções que combinam saltos atípicos na variação histórica de votos (`delta_historico`) com taxas de comparecimento anômalas (`turnout_rate` significativamente superior à média regional ou à abstenção histórica).
-  - **Justificativa estatística e política:** Desvios abruptos na taxa de comparecimento (quando eleitores que tradicionalmente se abstêm comparecem em massa a uma seção específica) associados a saltos repentinos de votação são investigados na ciência política como potenciais indícios de mobilização atípica, transporte direcionado de eleitores ou incentivos econômicos (compra de votos) para impulsionar a votação em redutos estratégicos.
+  - **Justificativa estatística:** Desvios abruptos na taxa de comparecimento (quando eleitores que tradicionalmente se abstêm comparecem em massa a uma seção específica) associados a saltos repentinos de votação são investigados na ciência política como potenciais indícios de mobilização atípica, transporte direcionado de eleitores ou incentivos econômicos (compra de votos) para impulsionar a votação em redutos estratégicos.
 
-### 4. PLN
+### 4. Cruzamento e visualização
 
-Pré-processamento de textos públicos, transcrição somente de arquivos obtidos legitimamente e classificação exploratória com modelos em português. BERTimbau e Whisper são candidatos metodológicos, mas a escolha final dependerá de recursos computacionais, licença, dados rotulados e avaliação.
+Integração dos escores em nível regional, mapas e gráficos com intervalos ou indicadores de incerteza. Nenhum resultado será apresentado como identificação de autores, eleitores ou comunidades.
 
-### 5. Cruzamento e visualização
-
-Integração dos escores em nível regional, mapas e gráficos com intervalos ou indicadores de incerteza. Nenhum resultado será apresentado como identificação de autores, eleitores ou comunidades criminosas.
-
-### 6. Mitigação simulada
+### 5. Mitigação simulada
 
 Comparação entre resultados por seção e versões agregadas por área, além de uma simulação de ruído calibrado. A apuração oficial não será alterada; a simulação serve apenas para discutir o compromisso entre auditabilidade, utilidade analítica e proteção contra coação.
 
@@ -83,8 +75,6 @@ O projeto reutiliza bibliotecas consolidadas em vez de reimplementar algoritmos 
 - **Dados eleitorais:** `basedosdados` para consultas às tabelas tratadas, quando o acesso e a fonte forem adequados; dados brutos do TSE continuam sendo a referência de conferência.
 - **Geoprocessamento:** `geopandas`, `shapely`, `libpysal` e `esda` para operações espaciais e Moran local/LISA.
 - **Anomalias:** `scikit-learn` e `pyod`, começando por Isolation Forest e mantendo métodos complementares como análise de sensibilidade.
-- **PLN:** `transformers` e `datasets`, com BERTimbau como candidato para classificação em português.
-- **Transcrição:** `openai-whisper`, somente para arquivos obtidos legitimamente e quando o custo computacional for compatível.
 - **Visualização e experimentação:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly` e Jupyter.
 
 O uso dessas ferramentas será descrito no relatório, incluindo versões, fontes, licenças, parâmetros e limitações. A adoção de um pacote pronto não substitui a validação dos dados, a avaliação dos modelos nem a interpretação crítica dos resultados.
@@ -126,7 +116,7 @@ O disco `D:` foi verificado em 07/10/2026 e tinha aproximadamente 920 GB livres.
 3. não versionar arquivos brutos, tokens, cookies ou credenciais;
 4. registrar no relatório a fonte, a data de obtenção, o tamanho e o checksum dos arquivos usados.
 
-O Google Colab é uma boa opção para as etapas pesadas de geoprocessamento e PLN, especialmente quando forem necessários GPU ou mais memória. O fluxo recomendado é montar o Google Drive no Colab, executar o notebook a partir de uma cópia versionada deste projeto e gravar apenas resultados reproduzíveis no diretório de saída. O código deve continuar funcionando localmente com dados sintéticos ou uma amostra, para que o projeto não dependa exclusivamente do Colab.
+O Google Colab é uma boa opção para as etapas pesadas de geoprocessamento, especialmente quando forem necessários GPU ou mais memória. O fluxo recomendado é montar o Google Drive no Colab, executar o notebook a partir de uma cópia versionada deste projeto e gravar apenas resultados reproduzíveis no diretório de saída. O código deve continuar funcionando localmente com dados sintéticos ou uma amostra, para que o projeto não dependa exclusivamente do Colab.
 
 Neste workspace não há atualmente um conector MCP autenticado para Google Drive ou Colab. A comunicação pode ser feita por notebooks exportados, repositório Git ou armazenamento compartilhado. Credenciais de APIs devem ser inseridas diretamente no ambiente de execução, usando os mecanismos de secrets do Colab ou variáveis locais, e nunca incluídas nos notebooks ou enviadas no chat.
 
@@ -147,7 +137,6 @@ O ZIP oficial do TSE permanece como referência de validação. Os resultados da
 ## Avaliação
 
 - **Detecção:** inspeção de casos conhecidos ou construídos em dados sintéticos, estabilidade dos rankings e análise de sensibilidade.
-- **PLN:** precisão, revocação, F1 e matriz de confusão em amostra anotada, se houver dados rotulados.
 - **Espacial:** análise de autocorrelação e robustez a diferentes definições de vizinhança.
 - **Mitigação:** erro agregado, preservação de tendências e risco de reidentificação em cenários simulados.
 
@@ -155,14 +144,12 @@ O ZIP oficial do TSE permanece como referência de validação. Os resultados da
 
 As seguintes frentes foram desmembradas do núcleo atual para garantir simplicidade e reprodutibilidade, sendo mantidas como propostas de expansão e trabalhos futuros:
 
-1. **Processamento de Linguagem Natural (PLN) e Áudio:** Integração de modelos de transcrição e classificação de texto em português para cruzar relatórios e denúncias públicas com os escores estatísticos.
-2. **Consultas Massivas em Nuvem:** Consultas otimizadas via BigQuery em bases tabulares de grande escala para análises em nível estadual completo.
+1. **Consultas Massivas em Nuvem:** Consultas otimizadas via BigQuery em bases tabulares de grande escala para análises em nível estadual completo.
 
 ## Limitações e cuidados
 
 - Correlação estatística não prova coação, compra de votos ou qualquer ilícito.
 - Resultados eleitorais agregados não permitem inferir a intenção individual dos eleitores.
-- Ausência de denúncia não significa ausência de ocorrência.
 - O projeto não deve publicar listas acusatórias, coordenadas sensíveis ou dados pessoais.
 
 ## Entregáveis
@@ -171,7 +158,7 @@ As seguintes frentes foram desmembradas do núcleo atual para garantir simplicid
 - `slides/`: apresentação da metodologia, resultados e limitações.
 - `video/`: roteiro, materiais de apoio e registro da apresentação.
 - `notebooks/`: exploração, experimentos e geração de figuras.
-- `src/`: código reutilizável de ingestão, atributos, modelos, PLN e visualização.
+- `src/`: código reutilizável de ingestão, atributos, modelos e visualização.
 - `data/`: somente dados autorizados, anonimizados, sintéticos ou instruções de obtenção.
 
 ## Referências iniciais
@@ -183,4 +170,4 @@ As seguintes frentes foram desmembradas do núcleo atual para garantir simplicid
 - [VANDERPLAS, J. *Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/). O'Reilly, 2016.
 - [RUSSELL, S.; NORVIG, P. *Artificial Intelligence: A Modern Approach*](https://aima.cs.berkeley.edu/). 3. ed. Pearson, 2010.
 
-As referências específicas de TSE, métodos de PLN, dados territoriais e legislação serão adicionadas com links diretos após a confirmação das fontes efetivamente utilizadas.
+As referências específicas de TSE, dados territoriais e estatística espacial serão adicionadas com links diretos após a confirmação das fontes efetivamente utilizadas.
