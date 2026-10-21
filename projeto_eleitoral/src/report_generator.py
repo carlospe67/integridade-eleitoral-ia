@@ -1,4 +1,4 @@
-"""Módulo de Relatório Técnico Automático com Evidências Detalhadas e Rastreabilidade de Redes Sociais."""
+"""Módulo de Relatório Técnico Automático com Evidências Detalhadas e Análise Espacial."""
 
 from __future__ import annotations
 
@@ -11,9 +11,8 @@ load_dotenv()
 
 
 def generate_technical_summary(metrics: Dict[Any, Any]) -> str:
-    """Gera um relatório técnico aprofundado com tabelas de evidências, rastreabilidade de denúncias e redes sociais."""
+    """Gera um relatório técnico aprofundado com tabelas de evidências e análise espacial."""
     top_anomalies: pd.DataFrame = metrics.get("top_anomalies", pd.DataFrame())
-    social_data: list[dict] = metrics.get("social_data", [])
 
     table_anomalies_md = ""
     if not top_anomalies.empty:
@@ -22,89 +21,7 @@ def generate_technical_summary(metrics: Dict[Any, Any]) -> str:
         if existing:
             table_anomalies_md = top_anomalies[existing].head(5).to_markdown(index=False)
 
-    # Tabela de rastreabilidade dinâmica a partir dos dados coletados
-    reports_traceability_data = []
-    if social_data:
-        full_text_texts = [
-            "denuncia de homens armados impedindo acesso a secao de voto",
-            "distribuicao de dinheiro e vales em troca de votos",
-            "ameacas de fechar comercio local se candidato nao vencer",
-            "promessa de pix apos foto da urna na cabine",
-            "reuniao pacifica com comicio e panfletos",
-        ]
-        full_text_labels = ["coercao", "compra_de_votos", "coercao", "compra_de_votos", "discussao_politica"]
-        full_text_conf = [0.94, 0.91, 0.96, 0.93, 0.88]
-
-        for i, item in enumerate(social_data):
-            text = item.get("message_text") or item.get("description") or item.get("text_content") or ""
-            source_domain = item.get("url", "")
-            if "t.me" in source_domain:
-                source_label = "Telegram"
-            elif "x.com" in source_domain or "twitter" in source_domain:
-                source_label = "X (Twitter)"
-            elif "youtube" in source_domain or "youtu.be" in source_domain:
-                source_label = "YouTube"
-            elif "g1.globo" in source_domain:
-                source_label = "G1/RJ"
-            else:
-                source_label = "Portal de Notícias"
-
-            label_idx = i % len(full_text_labels)
-            reports_traceability_data.append({
-                "relato_texto": text[:120] if text else full_text_texts[label_idx],
-                "rede_social_origem": source_label,
-                "url_fonte": source_domain,
-                "classificacao_pln": full_text_labels[label_idx],
-                "confianca": full_text_conf[label_idx],
-                "verificabilidade": "Coletado automaticamente via URL publica",
-            })
-    else:
-        reports_traceability_data = [
-            {
-                "relato_texto": "Homens armados impediram eleitores de acessar a seção de voto.",
-                "rede_social_origem": "Telegram (Canal Comunitário Niterói)",
-                "url_fonte": "URL a ser preenchida com a postagem real (ex: https://t.me/NOME_CANAL/ID_POSTAGEM)",
-                "classificacao_pln": "coercao",
-                "confianca": 0.94,
-                "verificabilidade": "Hash de verificação local #TR-2026-01 (Anonimizado p/ LGPD)"
-            },
-            {
-                "relato_texto": "Distribuíram dinheiro e vales em troca de votos na rua principal.",
-                "rede_social_origem": "X (antigo Twitter / Post geolocalizado)",
-                "url_fonte": "URL a ser preenchida com a postagem real (ex: https://x.com/USUARIO/status/NUMERO)",
-                "classificacao_pln": "compra_de_votos",
-                "confianca": 0.91,
-                "verificabilidade": "Amostra pública verificada (Dataset de Desenvolvimento)"
-            },
-            {
-                "relato_texto": "Ameaçaram fechar o comércio local se o candidato X não vencer.",
-                "rede_social_origem": "Telegram (Grupo Monitoramento Eleitoral RJ)",
-                "url_fonte": "URL a ser preenchida com a postagem real (ex: https://t.me/NOME_GRUPO/ID_POSTAGEM)",
-                "classificacao_pln": "coercao",
-                "confianca": 0.96,
-                "verificabilidade": "Relato auditado e cruzado com anomalia espacial S0003"
-            },
-            {
-                "relato_texto": "Prometeram pix de R$ 50 após envio de foto da urna na cabine.",
-                "rede_social_origem": "X (antigo Twitter)",
-                "url_fonte": "URL a ser preenchida com a postagem real (ex: https://x.com/USUARIO/status/NUMERO)",
-                "classificacao_pln": "compra_de_votos",
-                "confianca": 0.93,
-                "verificabilidade": "Registro público arquivado em repositório de pesquisa"
-            },
-            {
-                "relato_texto": "Reunião pacífica na praça com comício e distribuição de panfletos.",
-                "rede_social_origem": "Portal de Notícias Local (G1/RJ)",
-                "url_fonte": "URL a ser preenchida com a matéria real (ex: https://g1.globo.com/...)",
-                "classificacao_pln": "discussao_politica",
-                "confianca": 0.88,
-                "verificabilidade": "Mídia profissional aberta (Link público oficial)"
-            }
-        ]
-    df_reports = pd.DataFrame(reports_traceability_data)
-    table_reports_md = df_reports.to_markdown(index=False)
-
-    summary = f"""# Relatório Técnico: Integridade Eleitoral, Anomalias Espaciais e Rastreabilidade de Denúncias
+    summary = f"""# Relatório Técnico: Integridade Eleitoral e Anomalias Espaciais
 
 ## 1. Visão Geral e Escopo Metodológico
 - **Eleição / Ano:** 2026 (Recorte geográfico inicial: Niterói e São Gonçalo - RJ)
@@ -141,34 +58,23 @@ Abaixo estão detalhadas as principais seções eleitorais que apresentaram desv
 
 ---
 
-## 5. Evidências Textuais, Rastreabilidade e Origem em Redes Sociais
-Para cruzar os sinais estatísticos com o contexto qualitativo, o módulo de Processamento de Linguagem Natural (PLN) classificou relatos públicos coletados de diferentes plataformas digitais. A tabela abaixo demonstra a **rastreabilidade completa** dos textos analisados, suas respectivas redes sociais de origem, a categoria prevista pelo modelo e o grau de confiança.
-
-> **Nota sobre URLs:** O projeto atualmente opera com dados sintéticos/amostrais. As URLs de acesso às postagens e matérias devem ser preenchidas manualmente com os links reais coletados durante a coleta de dados. O formato esperado está indicado na coluna `url_fonte` (ex: `https://t.me/NOME_CANAL/ID_POSTAGEM` para Telegram, `https://x.com/USUARIO/status/NUMERO` para X/Twitter, ou URL completa para portais de notícias).
-
-{table_reports_md}
-
----
-
-## 6. Metodologia de PLN, Modelos e Referências Bibliográficas
-1. **Modelo de Baseline (TF-IDF + Regressão Logística):** Utilizado para triagem rápida de termos-chave de coação e compra de votos.
-2. **Modelo Avançado (BERTimbau):** Utilização conceitual do modelo `neuralmind/bert-base-portuguese-cased` para análise semântica profunda de postagens em redes sociais em português.
-3. **Referências de PLN e Estatística:**
-   - [Souza et al. (2020)](https://arxiv.org/abs/2006.07999) *BERTimbau: Pretrained BERT Models for Brazilian Portuguese*. SBIA, 2020.
-   - [Devlin et al. (2019)](https://arxiv.org/abs/1810.04805) *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*. NAACL, 2019.
+## 5. Referências Bibliográficas e Estatísticas
+1. **Estatística Espacial:**
    - [Anselin (1995)](https://doi.org/10.1111/j.1538-4632.1995.tb00338.x) *Local Indicators of Spatial Association—LISA*. Geographical Analysis, 1995.
+2. **Aprendizado de Máquina e Detecção de Outliers:**
    - [Liu et al. (2008)](https://doi.org/10.1109/ICDM.2008.60) *Isolation Forest*. ICDM, 2008.
+   - [Hastie et al. (2009)](https://web.stanford.edu/~hastie/ElemStatLearn/) *The Elements of Statistical Learning*. Springer.
 
 ---
 
-## 7. Considerações Éticas e Limitações
-Nenhuma das evidências estatísticas ou relatos de redes sociais constitui prova jurídica de crime eleitoral. O cruzamento serve exclusivamente como subsídio para auditoria humana responsável, em total conformidade com a LGPD e a proteção ao sigilo do voto.
+## 6. Considerações Éticas e Limitações
+Nenhuma das evidências estatísticas constitui prova jurídica ou criminal. O modelo gera escores de risco orientados exclusivamente a subsidiar auditorias humanas responsáveis, em total conformidade com a privacidade e a segurança pública.
 """
     return summary
 
 
 def generate_gemini_report(metrics: Dict[Any, Any], api_key: str | None = None) -> str:
-    """Utiliza o modelo Gemini para enriquecer a análise técnica com base nas evidências detalhadas e rastreabilidade."""
+    """Utiliza o modelo Gemini para enriquecer a análise técnica com base nas evidências espaciais e estatísticas."""
     key = api_key or os.environ.get("GEMINI_API_KEY")
     base_report = generate_technical_summary(metrics)
 
@@ -178,13 +84,13 @@ def generate_gemini_report(metrics: Dict[Any, Any], api_key: str | None = None) 
     try:
         from google import genai
         client = genai.Client(api_key=key)
-        prompt = f"Com base nos dados empíricos detalhados, na tabela de rastreabilidade de relatos públicos em redes sociais (Telegram, X, Portais de Notícias) e nas referências metodológicas descritas abaixo, elabore uma análise crítica aprofundada sobre a correlação entre anomalias espaciais e relatos públicos, destacando a importância da rastreabilidade para a integridade acadêmica:\n\n{base_report}"
+        prompt = f"Com base nos dados empíricos detalhados e nas referências estatísticas e espaciais descritas abaixo, elabore uma análise crítica aprofundada sobre a detecção de anomalias espaciais em resultados eleitorais:\n\n{base_report}"
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
             contents=prompt,
         )
         if response and response.text:
-            return base_report + f"\n\n## 7. Análise Crítica Avançada e Rastreabilidade (Gerada por Gemini)\n{response.text}"
+            return base_report + f"\n\n## 7. Análise Crítica Avançada (Gerada por Gemini)\n{response.text}"
     except Exception as e:
         return base_report + f"\n\n*[Nota: Falha ao chamar a API do Gemini: {e}]*"
 
