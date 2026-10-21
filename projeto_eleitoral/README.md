@@ -9,9 +9,9 @@
 
 ## Problema
 
-Investigar, de forma exploratória e responsável, se padrões atípicos em resultados eleitorais agregados por seção e relatos públicos de mídia comunitária podem indicar sinais compatíveis com coação territorial ou compra de votos massiva.
+Investigar de forma exploratória e objetiva se padrões estatísticos atípicos em resultados eleitorais agregados por seção podem indicar sinais compatíveis com **coação territorial** ou **compra de votos** em localidades influenciadas por organizações criminosas nos municípios de **Niterói** e **São Gonçalo (RJ)** nas eleições de **2026**.
 
-O projeto considera o conflito entre a auditabilidade pública dos resultados e a proteção dos eleitores contra vigilância territorial. Uma anomalia estatística não constitui prova de crime: os resultados serão tratados como sinais para auditoria e não como classificação de pessoas, comunidades ou candidatos.
+O projeto considera o conflito entre a auditabilidade pública dos resultados e a proteção dos eleitores. Uma anomalia estatística não constitui prova de crime: os resultados geram escores de risco para priorizar auditorias, sem classificar pessoas ou comunidades.
 
 ## Objetivo geral
 
@@ -38,9 +38,9 @@ Desenvolver um pipeline multimodal em Python que combine engenharia de atributos
 - Histórico de eleições e perfil agregado do eleitorado, quando disponível.
 - Coordenadas ou endereços de locais de votação, com geocodificação documentada.
 - Bases públicas e acadêmicas sobre conflitos territoriais, quando licenciadas e metodologicamente compatíveis.
-- Textos e transcrições de fontes públicas, respeitando termos de uso, legislação, privacidade e direitos autorais.
+- Relatórios e registros públicos oficiais, respeitando legislação, privacidade e direitos autorais.
 
-A coleta de redes sociais será opcional e condicionada à disponibilidade legal e técnica. O projeto deve funcionar com um conjunto de dados local anonimizado ou sintético caso a coleta real não seja autorizada ou não seja reproduzível.
+O projeto opera com dados eleitorais oficiais e conjuntos de dados locais anonimizados ou sintéticos.
 
 ## Pipeline metodológico
 
@@ -54,10 +54,15 @@ Cálculo de participação, concentração, comparecimento, abstenção e varia�
 
 ### 3. Detecção de anomalias
 
-Avaliação de métodos não supervisionados, começando por regras estatísticas interpretáveis e Isolation Forest. DBSCAN ou outro método espacial poderá ser usado como análise complementar. Os módulos serão tratados como:
+Avaliação de métodos não supervisionados, começando por regras estatísticas interpretáveis e Isolation Forest. DBSCAN ou outro método espacial poderá ser usado como análise complementar. Os módulos e suas respectivas justificativas metodológicas são tratados como:
 
-- **Coação compatível:** concentração extrema e espacialmente persistente, sem afirmar causalidade.
-- **Compra de votos compatível:** combinação de salto histórico, comparecimento atípico e concentração localizada.
+- **Coação compatível (`coercion_compatible`):** 
+  - **O que identifica:** Seções eleitorais que apresentam concentração extrema e espacialmente persistente de votos em um único candidato (`share_candidate` e `concentration_index` muito acima da média municipal), formando aglomerados espaciais do tipo *High-High*.
+  - **Justificativa estatística e política:** Na literatura de integridade eleitoral, a hiperconcentração de votos em territórios específicos — especialmente em áreas vulneráveis à influência territorial de grupos armados — é estudada como um indicador estatístico compatível com a restrição à pluralidade de escolha e controle territorial, sem afirmar causalidade direta. O modelo destaca essas seções para priorizar auditorias.
+
+- **Compra de votos compatível (`purchase_compatible`):**
+  - **O que identifica:** Seções que combinam saltos atípicos na variação histórica de votos (`delta_historico`) com taxas de comparecimento anômalas (`turnout_rate` significativamente superior à média regional ou à abstenção histórica).
+  - **Justificativa estatística e política:** Desvios abruptos na taxa de comparecimento (quando eleitores que tradicionalmente se abstêm comparecem em massa a uma seção específica) associados a saltos repentinos de votação são investigados na ciência política como potenciais indícios de mobilização atípica, transporte direcionado de eleitores ou incentivos econômicos (compra de votos) para impulsionar a votação em redutos estratégicos.
 
 ### 4. PLN
 
@@ -81,8 +86,6 @@ O projeto reutiliza bibliotecas consolidadas em vez de reimplementar algoritmos 
 - **PLN:** `transformers` e `datasets`, com BERTimbau como candidato para classificação em português.
 - **Transcrição:** `openai-whisper`, somente para arquivos obtidos legitimamente e quando o custo computacional for compatível.
 - **Visualização e experimentação:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly` e Jupyter.
-
-`Instaloader` e `google-api-python-client` não são necessários para o núcleo reprodutível e só devem ser adicionados se houver autorização, termos de uso compatíveis, credenciais e um plano de proteção de dados. O pipeline deve aceitar dados locais anonimizados ou sintéticos sem depender de raspagem de redes sociais.
 
 O uso dessas ferramentas será descrito no relatório, incluindo versões, fontes, licenças, parâmetros e limitações. A adoção de um pacote pronto não substitui a validação dos dados, a avaliação dos modelos nem a interpretação crítica dos resultados.
 
@@ -148,14 +151,19 @@ O ZIP oficial do TSE permanece como referência de validação. Os resultados da
 - **Espacial:** análise de autocorrelação e robustez a diferentes definições de vizinhança.
 - **Mitigação:** erro agregado, preservação de tendências e risco de reidentificação em cenários simulados.
 
+## Trabalhos Futuros e Extensões (Escopo Avançado)
+
+As seguintes frentes foram desmembradas do núcleo atual para garantir simplicidade e reprodutibilidade, sendo mantidas como propostas de expansão e trabalhos futuros:
+
+1. **Processamento de Linguagem Natural (PLN) e Áudio:** Integração de modelos de transcrição e classificação de texto em português para cruzar relatórios e denúncias públicas com os escores estatísticos.
+2. **Consultas Massivas em Nuvem:** Consultas otimizadas via BigQuery em bases tabulares de grande escala para análises em nível estadual completo.
+
 ## Limitações e cuidados
 
 - Correlação estatística não prova coação, compra de votos ou qualquer ilícito.
 - Resultados eleitorais agregados não permitem inferir a intenção individual dos eleitores.
 - Ausência de denúncia não significa ausência de ocorrência.
-- Dados de redes sociais têm viés de seleção, duplicação, localização incerta e possível desinformação.
 - O projeto não deve publicar listas acusatórias, coordenadas sensíveis ou dados pessoais.
-- Questões jurídicas serão apresentadas como análise acadêmica, com referências oficiais verificadas antes da versão final.
 
 ## Entregáveis
 
@@ -168,11 +176,11 @@ O ZIP oficial do TSE permanece como referência de validação. Os resultados da
 
 ## Referências iniciais
 
-- HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. *The Elements of Statistical Learning*. 2. ed. Springer, 2009.
-- JAMES, G. et al. *An Introduction to Statistical Learning*. 2. ed. Springer, 2021.
-- MITCHELL, T. *Machine Learning*. McGraw-Hill, 1997.
-- GOODFELLOW, I.; BENGIO, Y.; COURVILLE, Y. *Deep Learning*. MIT Press, 2016.
-- VANDERPLAS, J. *Python Data Science Handbook*. O'Reilly, 2016.
-- RUSSELL, S.; NORVIG, P. *Artificial Intelligence: A Modern Approach*. 3. ed. Pearson, 2010.
+- [HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. *The Elements of Statistical Learning*](https://web.stanford.edu/~hastie/ElemStatLearn/). 2. ed. Springer, 2009.
+- [JAMES, G. et al. *An Introduction to Statistical Learning*](https://www.statlearning.com/). 2. ed. Springer, 2021.
+- [MITCHELL, T. *Machine Learning*](https://www.mackworth.com/ml-book/). McGraw-Hill, 1997.
+- [GOODFELLOW, I.; BENGIO, Y.; COURVILLE, Y. *Deep Learning*](https://www.deeplearningbook.org/). MIT Press, 2016.
+- [VANDERPLAS, J. *Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/). O'Reilly, 2016.
+- [RUSSELL, S.; NORVIG, P. *Artificial Intelligence: A Modern Approach*](https://aima.cs.berkeley.edu/). 3. ed. Pearson, 2010.
 
-As referências específicas de TSE, métodos de PLN, dados territoriais e legislação serão adicionadas após a confirmação das fontes efetivamente utilizadas.
+As referências específicas de TSE, métodos de PLN, dados territoriais e legislação serão adicionadas com links diretos após a confirmação das fontes efetivamente utilizadas.

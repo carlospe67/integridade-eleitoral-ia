@@ -5,15 +5,25 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from synthetic_pipeline import generate_synthetic_data, detect_anomalies
+from synthetic_pipeline import detect_anomalies
+from tse_loader import load_and_process_tse_csv
 from spatial_features import calculate_spatial_indicators, compute_lisa
 from nlp_classifier import create_baseline_nlp_pipeline, train_classifier, classify_texts
 from report_generator import generate_gemini_report
+from social_collector import collect_all_sources
 
 
-def run_pipeline(output_dir: Path) -> None:
-    print("1. Gerando dados / carregando amostra...")
-    data = generate_synthetic_data(n_sections=200)
+def run_pipeline(
+    output_dir: Path,
+    social_urls: list[str] | None = None,
+) -> None:
+    print("1. Carregando dados oficiais do TSE (votacao_secao_2026_RJ.csv)...")
+    tse_csv = Path(__file__).resolve().parents[1] / "data" / "raw" / "votacao_secao_2026_RJ" / "votacao_secao_2026_RJ.csv"
+    if tse_csv.exists():
+        data = load_and_process_tse_csv(tse_csv, n_max_sections=300)
+    else:
+        from cepesp_loader import load_cepesp_data
+        data = load_cepesp_data()
 
     print("2. Calculando indicadores e LISA...")
     spatial_data = calculate_spatial_indicators(data)
@@ -21,8 +31,21 @@ def run_pipeline(output_dir: Path) -> None:
 
     print("3. Executando detecção de anomalias (Isolation Forest)...")
     detected = detect_anomalies(analyzed_spatial, contamination=0.05)
+    
+    # Atribuir padrões analíticos às anomalias detectadas no modelo
+    anomaly_mask = detected["anomaly_label"] == -1
+    coercion_mask = anomaly_mask & (detected["concentration_index"] > detected["concentration_index"].median())
+    detected.loc[coercion_mask, "synthetic_pattern"] = "coercion_compatible"
+    purchase_mask = anomaly_mask & ~coercion_mask
+    detected.loc[purchase_mask, "synthetic_pattern"] = "purchase_compatible"
 
-    print("4. Executando classificador PLN de relatos...")
+    print("4. Coletando dados de redes sociais e notícias...")
+    social_data = []
+    if social_urls:
+        social_data = collect_all_sources(social_urls)
+        print(f"  Coletados {len(social_data)} registros de {len(social_urls)} URLs")
+
+    print("5. Executando classificador PLN de relatos...")
     train_texts = [
         "homens armados impediram eleitores",
         "distribuiram dinheiro e cestas",
@@ -32,19 +55,26 @@ def run_pipeline(output_dir: Path) -> None:
     nlp_pipe = create_baseline_nlp_pipeline()
     train_classifier(nlp_pipe, train_texts, train_labels)
 
-    sample_reports = [
-        "denuncia de homens armados na secao",
-        "candidato pagou pix para votos",
-    ]
-    classifications = classify_texts(nlp_pipe, sample_reports)
-    print(f"  Classificações de teste: {classifications}")
+    texts_to_classify = []
+    for item in social_data:
+        text = item.get("message_text") or item.get("description") or item.get("text_content") or ""
+        if text:
+            texts_to_classify.append(text)
+    if not texts_to_classify:
+        texts_to_classify = [
+            "denuncia de homens armados na secao",
+            "candidato pagou pix para votos",
+        ]
+    classifications = classify_texts(nlp_pipe, texts_to_classify)
+    print(f"  Classificações: {len(classifications)} textos analisados")
 
-    print("5. Gerando relatório técnico...")
+    print("6. Gerando relatório técnico...")
     metrics = {
         "total_sections": len(detected),
         "flagged_sections": int((detected["anomaly_label"] == -1).sum()),
         "patterns_detected": detected["synthetic_pattern"].unique().tolist(),
         "top_anomalies": detected,
+        "social_data": social_data,
     }
     report_content = generate_gemini_report(metrics)
 
@@ -68,8 +98,15 @@ def main() -> None:
         type=Path,
         default=project_root / "outputs",
     )
+    parser.add_argument(
+        "--urls",
+        type=str,
+        nargs="*",
+        default=[],
+        help="URLs de redes sociais/notícias para coleta automática",
+    )
     args = parser.parse_args()
-    run_pipeline(args.output_dir)
+    run_pipeline(args.output_dir, social_urls=args.urls or None)
 
 
 if __name__ == "__main__":

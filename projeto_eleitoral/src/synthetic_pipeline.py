@@ -23,16 +23,32 @@ def generate_synthetic_data(
     n_sections: int = 200,
     random_state: int = 42,
 ) -> pd.DataFrame:
-    """Generate reproducible section-level data for a controlled experiment."""
+    """Generate reproducible section-level data positioned precisely in Niterói and São Gonçalo."""
     if n_sections < 20:
         raise ValueError("n_sections must be at least 20")
 
     rng = np.random.default_rng(random_state)
+    
+    # Split sections between Niterói and São Gonçalo
+    n_niteroi = n_sections // 2
+    n_sg = n_sections - n_niteroi
+
+    # Niterói bounding box: lon [-43.15, -43.06], lat [-22.96, -22.85]
+    niteroi_x = rng.uniform(-43.15, -43.06, n_niteroi)
+    niteroi_y = rng.uniform(-22.96, -22.85, n_niteroi)
+
+    # São Gonçalo bounding box: lon [-43.12, -42.93], lat [-22.95, -22.75]
+    sg_x = rng.uniform(-43.12, -42.93, n_sg)
+    sg_y = rng.uniform(-22.95, -22.75, n_sg)
+
+    xs = np.concatenate([niteroi_x, sg_x])
+    ys = np.concatenate([niteroi_y, sg_y])
+
     data = pd.DataFrame(
         {
             "section_id": [f"S{index:04d}" for index in range(n_sections)],
-            "x": rng.uniform(-43.8, -43.1, n_sections),
-            "y": rng.uniform(-23.1, -22.7, n_sections),
+            "x": xs,
+            "y": ys,
             "share_candidate": np.clip(rng.normal(0.42, 0.08, n_sections), 0.05, 0.95),
             "turnout_rate": np.clip(rng.normal(0.78, 0.06, n_sections), 0.4, 0.98),
             "delta_historico": rng.normal(0.02, 0.08, n_sections),
