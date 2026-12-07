@@ -6,3 +6,6 @@ data/raw/*
 data/processed/*
 outputs/*
 !outputs/.gitkeep
+!outputs/synthetic_model_comparison.csv
+!outputs/final_3models/
+!outputs/final_3models/**

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_4ed54fd3bab7d50923cb574cad48e39e {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_4ed54fd3bab7d50923cb574cad48e39e" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_4ed54fd3bab7d50923cb574cad48e39e = L.map(
+                "map_4ed54fd3bab7d50923cb574cad48e39e",
+                {
+                    center: [-22.86, -43.04],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_d92735d5bd51a794cfdd8fff288671c9 = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=m\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "Map data \u0026copy; Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d92735d5bd51a794cfdd8fff288671c9.addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+            var tile_layer_ce1ba1321aea8ea54a7a180f2371bf8a = L.tileLayer(
+                "https://mt1.google.com/vt/lyrs=y\u0026x={x}\u0026y={y}\u0026z={z}",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "Map data \u0026copy; Google",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_ce1ba1321aea8ea54a7a180f2371bf8a.addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+            var tile_layer_1c22eef39f1eec71a603ed9f7c75aaa8 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; OpenStreetMap contributors \u0026copy; CARTO",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1c22eef39f1eec71a603ed9f7c75aaa8.addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+            var circle_marker_2d6dd17e98dcd098ac463f07ac331d6c = L.circleMarker(
+                [-22.897305856787515, -43.111983842262966],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 14.237288135593221, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_de73143c94f18405a71dae6a0a52afea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d90bd72ffd5cff8ff747017ff42ec31 = $(`<div id="html_1d90bd72ffd5cff8ff747017ff42ec31" style="width: 100.0%; height: 100.0%;"><b>NITERÓI — Zona 71</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 295<br>HHI mediano (2026): 0.4370<br>Consenso ≥2/3: <b>15 (5.08%)</b><br>Consenso Unânime (3/3): <b>5</b></div>`)[0];
+                popup_de73143c94f18405a71dae6a0a52afea.setContent(html_1d90bd72ffd5cff8ff747017ff42ec31);
+            
+        
+
+        circle_marker_2d6dd17e98dcd098ac463f07ac331d6c.bindPopup(popup_de73143c94f18405a71dae6a0a52afea)
+        ;
+
+        
+    
+    
+            circle_marker_2d6dd17e98dcd098ac463f07ac331d6c.bindTooltip(
+                `<div>
+                     Zona 71 (NITERÓI): 5.1% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d162c264e876ca0d62fdee735675533c = L.circleMarker(
+                [-22.905876994693507, -43.0842916270765],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 19.70674486803519, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_e4ba58f58b366eab3a6f547d06b91f5d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0be65baade4a14ec2714d0cd877ed87e = $(`<div id="html_0be65baade4a14ec2714d0cd877ed87e" style="width: 100.0%; height: 100.0%;"><b>NITERÓI — Zona 72</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 341<br>HHI mediano (2026): 0.4451<br>Consenso ≥2/3: <b>24 (7.04%)</b><br>Consenso Unânime (3/3): <b>6</b></div>`)[0];
+                popup_e4ba58f58b366eab3a6f547d06b91f5d.setContent(html_0be65baade4a14ec2714d0cd877ed87e);
+            
+        
+
+        circle_marker_d162c264e876ca0d62fdee735675533c.bindPopup(popup_e4ba58f58b366eab3a6f547d06b91f5d)
+        ;
+
+        
+    
+    
+            circle_marker_d162c264e876ca0d62fdee735675533c.bindTooltip(
+                `<div>
+                     Zona 72 (NITERÓI): 7.0% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_508fbc7288c922e01cc028a2306fe834 = L.circleMarker(
+                [-22.87711110599207, -43.0965370262103],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#e67e22", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 16.413793103448274, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_286fa4a72e619aac722909254d474e17 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c55ff3373e15d7f446e8faca8ed5ed38 = $(`<div id="html_c55ff3373e15d7f446e8faca8ed5ed38" style="width: 100.0%; height: 100.0%;"><b>NITERÓI — Zona 144</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 290<br>HHI mediano (2026): 0.4372<br>Consenso ≥2/3: <b>17 (5.86%)</b><br>Consenso Unânime (3/3): <b>8</b></div>`)[0];
+                popup_286fa4a72e619aac722909254d474e17.setContent(html_c55ff3373e15d7f446e8faca8ed5ed38);
+            
+        
+
+        circle_marker_508fbc7288c922e01cc028a2306fe834.bindPopup(popup_286fa4a72e619aac722909254d474e17)
+        ;
+
+        
+    
+    
+            circle_marker_508fbc7288c922e01cc028a2306fe834.bindTooltip(
+                `<div>
+                     Zona 144 (NITERÓI): 5.9% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_01856430b9653ab4c4a86f3c93829357 = L.circleMarker(
+                [-22.931550371618307, -43.041269713658934],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2980b9", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10.717703349282296, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_f6fd7f8c37c52cb6bf23a4da2a9ec89d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ea0d1eb9481cac813e0bea8ce2b40b13 = $(`<div id="html_ea0d1eb9481cac813e0bea8ce2b40b13" style="width: 100.0%; height: 100.0%;"><b>NITERÓI — Zona 199</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 209<br>HHI mediano (2026): 0.4461<br>Consenso ≥2/3: <b>8 (3.83%)</b><br>Consenso Unânime (3/3): <b>4</b></div>`)[0];
+                popup_f6fd7f8c37c52cb6bf23a4da2a9ec89d.setContent(html_ea0d1eb9481cac813e0bea8ce2b40b13);
+            
+        
+
+        circle_marker_01856430b9653ab4c4a86f3c93829357.bindPopup(popup_f6fd7f8c37c52cb6bf23a4da2a9ec89d)
+        ;
+
+        
+    
+    
+            circle_marker_01856430b9653ab4c4a86f3c93829357.bindTooltip(
+                `<div>
+                     Zona 199 (NITERÓI): 3.8% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c9e98e8ea5b834baedca6551f4e66a12 = L.circleMarker(
+                [-22.811783961050068, -43.037989044997246],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2980b9", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_0992abf2c71ded87b0c1ea181f6f9e5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55469a6f8a6b4c6a1d06cbb407c941d8 = $(`<div id="html_55469a6f8a6b4c6a1d06cbb407c941d8" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 36</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 255<br>HHI mediano (2026): 0.4762<br>Consenso ≥2/3: <b>7 (2.75%)</b><br>Consenso Unânime (3/3): <b>2</b></div>`)[0];
+                popup_0992abf2c71ded87b0c1ea181f6f9e5e.setContent(html_55469a6f8a6b4c6a1d06cbb407c941d8);
+            
+        
+
+        circle_marker_c9e98e8ea5b834baedca6551f4e66a12.bindPopup(popup_0992abf2c71ded87b0c1ea181f6f9e5e)
+        ;
+
+        
+    
+    
+            circle_marker_c9e98e8ea5b834baedca6551f4e66a12.bindTooltip(
+                `<div>
+                     Zona 36 (SÃO GONÇALO): 2.7% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_1ca514e21654d53a5e1323414ea13376 = L.circleMarker(
+                [-22.829322985774002, -43.070837316154964],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2980b9", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_0fe16281e6e7591fe554b6eb2dd47060 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4ce11d5d5eb28f3eaf392f36392da0ea = $(`<div id="html_4ce11d5d5eb28f3eaf392f36392da0ea" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 68</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 250<br>HHI mediano (2026): 0.4573<br>Consenso ≥2/3: <b>2 (0.80%)</b><br>Consenso Unânime (3/3): <b>0</b></div>`)[0];
+                popup_0fe16281e6e7591fe554b6eb2dd47060.setContent(html_4ce11d5d5eb28f3eaf392f36392da0ea);
+            
+        
+
+        circle_marker_1ca514e21654d53a5e1323414ea13376.bindPopup(popup_0fe16281e6e7591fe554b6eb2dd47060)
+        ;
+
+        
+    
+    
+            circle_marker_1ca514e21654d53a5e1323414ea13376.bindTooltip(
+                `<div>
+                     Zona 68 (SÃO GONÇALO): 0.8% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_29afa6469396290b77410fd32620d4b7 = L.circleMarker(
+                [-22.847083759427235, -43.00727181103805],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2980b9", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_0200b1ec50c9a1913c8d8159cfa1f6a4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4352aee1a2c7fbb1415426c8a31eb37a = $(`<div id="html_4352aee1a2c7fbb1415426c8a31eb37a" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 69</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 221<br>HHI mediano (2026): 0.4773<br>Consenso ≥2/3: <b>4 (1.81%)</b><br>Consenso Unânime (3/3): <b>1</b></div>`)[0];
+                popup_0200b1ec50c9a1913c8d8159cfa1f6a4.setContent(html_4352aee1a2c7fbb1415426c8a31eb37a);
+            
+        
+
+        circle_marker_29afa6469396290b77410fd32620d4b7.bindPopup(popup_0200b1ec50c9a1913c8d8159cfa1f6a4)
+        ;
+
+        
+    
+    
+            circle_marker_29afa6469396290b77410fd32620d4b7.bindTooltip(
+                `<div>
+                     Zona 69 (SÃO GONÇALO): 1.8% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c506a7dbf182b08caace717866f66738 = L.circleMarker(
+                [-22.842670770148494, -43.0682890202434],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2980b9", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_ddc31833724c92f41015cd449104bc37 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3b1e9e496ccfe9d5e070fc79dff8e72 = $(`<div id="html_d3b1e9e496ccfe9d5e070fc79dff8e72" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 87</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 266<br>HHI mediano (2026): 0.4513<br>Consenso ≥2/3: <b>3 (1.13%)</b><br>Consenso Unânime (3/3): <b>1</b></div>`)[0];
+                popup_ddc31833724c92f41015cd449104bc37.setContent(html_d3b1e9e496ccfe9d5e070fc79dff8e72);
+            
+        
+
+        circle_marker_c506a7dbf182b08caace717866f66738.bindPopup(popup_ddc31833724c92f41015cd449104bc37)
+        ;
+
+        
+    
+    
+            circle_marker_c506a7dbf182b08caace717866f66738.bindTooltip(
+                `<div>
+                     Zona 87 (SÃO GONÇALO): 1.1% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_ea207cc81ad640db16d80cea63237dab = L.circleMarker(
+                [-22.813868509860065, -42.981189034861494],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 22.950819672131143, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_6071757e5fb1cc5564283e7b71490878 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_588d0a8f1436e172bdfe643ff946e9eb = $(`<div id="html_588d0a8f1436e172bdfe643ff946e9eb" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 132</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 244<br>HHI mediano (2026): 0.5073<br>Consenso ≥2/3: <b>20 (8.20%)</b><br>Consenso Unânime (3/3): <b>13</b></div>`)[0];
+                popup_6071757e5fb1cc5564283e7b71490878.setContent(html_588d0a8f1436e172bdfe643ff946e9eb);
+            
+        
+
+        circle_marker_ea207cc81ad640db16d80cea63237dab.bindPopup(popup_6071757e5fb1cc5564283e7b71490878)
+        ;
+
+        
+    
+    
+            circle_marker_ea207cc81ad640db16d80cea63237dab.bindTooltip(
+                `<div>
+                     Zona 132 (SÃO GONÇALO): 8.2% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_859f3d928c335b1cccddab5f4f6aa0c1 = L.circleMarker(
+                [-22.829367614984935, -42.97762840625302],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#c0392b", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 21.61764705882353, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_c23099293a696bcf80658733df21cf27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b48213350aa9568fe3c94bd05a888809 = $(`<div id="html_b48213350aa9568fe3c94bd05a888809" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 133</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 272<br>HHI mediano (2026): 0.5254<br>Consenso ≥2/3: <b>21 (7.72%)</b><br>Consenso Unânime (3/3): <b>10</b></div>`)[0];
+                popup_c23099293a696bcf80658733df21cf27.setContent(html_b48213350aa9568fe3c94bd05a888809);
+            
+        
+
+        circle_marker_859f3d928c335b1cccddab5f4f6aa0c1.bindPopup(popup_c23099293a696bcf80658733df21cf27)
+        ;
+
+        
+    
+    
+            circle_marker_859f3d928c335b1cccddab5f4f6aa0c1.bindTooltip(
+                `<div>
+                     Zona 133 (SÃO GONÇALO): 7.7% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_d24b825c835f5c756e777ea5c2f57fa3 = L.circleMarker(
+                [-22.817331809197285, -43.02032122764544],
+                {"bubblingMouseEvents": true, "color": "#111111", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2980b9", "fillOpacity": 0.82, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 9, "stroke": true, "weight": 1.3}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+        
+    
+        var popup_263b53ee80c6dd2455a50cae9c4bf007 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_eb70baef24a6516204381f72965f6adb = $(`<div id="html_eb70baef24a6516204381f72965f6adb" style="width: 100.0%; height: 100.0%;"><b>SÃO GONÇALO — Zona 135</b><br>Centróide real (média dos locais geocodificados)<br>Seções pareadas: 339<br>HHI mediano (2026): 0.4831<br>Consenso ≥2/3: <b>10 (2.95%)</b><br>Consenso Unânime (3/3): <b>1</b></div>`)[0];
+                popup_263b53ee80c6dd2455a50cae9c4bf007.setContent(html_eb70baef24a6516204381f72965f6adb);
+            
+        
+
+        circle_marker_d24b825c835f5c756e777ea5c2f57fa3.bindPopup(popup_263b53ee80c6dd2455a50cae9c4bf007)
+        ;
+
+        
+    
+    
+            circle_marker_d24b825c835f5c756e777ea5c2f57fa3.bindTooltip(
+                `<div>
+                     Zona 135 (SÃO GONÇALO): 2.9% consenso
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var layer_control_f2cd0c117d7b26e6ea05c3720441f4fe_layers = {
+                base_layers : {
+                    "Google Maps (Ruas)" : tile_layer_d92735d5bd51a794cfdd8fff288671c9,
+                    "Google Maps (Sat\u00e9lite + Ruas)" : tile_layer_ce1ba1321aea8ea54a7a180f2371bf8a,
+                    "Mapa Claro (CARTO Positron)" : tile_layer_1c22eef39f1eec71a603ed9f7c75aaa8,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_f2cd0c117d7b26e6ea05c3720441f4fe = L.control.layers(
+                layer_control_f2cd0c117d7b26e6ea05c3720441f4fe_layers.base_layers,
+                layer_control_f2cd0c117d7b26e6ea05c3720441f4fe_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_4ed54fd3bab7d50923cb574cad48e39e);
+
+        
+</script>
+</html>

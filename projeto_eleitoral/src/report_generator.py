@@ -11,64 +11,102 @@ load_dotenv()
 
 
 def generate_technical_summary(metrics: Dict[Any, Any]) -> str:
-    """Gera um relatório técnico aprofundado com tabelas de evidências e análise espacial."""
-    top_anomalies: pd.DataFrame = metrics.get("top_anomalies", pd.DataFrame())
+    """Gera um resumo descritivo sem inferir variáveis ausentes da fonte."""
+    municipality_summary: pd.DataFrame = metrics.get("municipality_summary", pd.DataFrame())
+    history_summary: pd.DataFrame = metrics.get("history_summary", pd.DataFrame())
+    table_rows = []
+    for _, row in municipality_summary.iterrows():
+        table_rows.append(
+            "| {municipality} | {sections} | {valid_votes} | {blank_votes} | "
+            "{null_votes} | {median_candidate_share:.4f} | {median_concentration:.4f} | "
+            "{median_historical_delta:+.4f} |".format(
+                municipality=row["municipality"],
+                sections=int(row["sections"]),
+                valid_votes=int(row["valid_votes"]),
+                blank_votes=int(row["blank_votes"]),
+                null_votes=int(row["null_votes"]),
+                median_candidate_share=float(row["median_candidate_share"]),
+                median_concentration=float(row["median_concentration"]),
+                median_historical_delta=float(row["median_historical_delta"]),
+            )
+        )
+    municipality_table = "\n".join(
+        [
+            "| Município | Seções | Votos válidos | Brancos | Nulos | Mediana da participação do mais votado | Mediana do HHI | Mediana da variação do HHI (2026-2022) |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|",
+            *table_rows,
+        ]
+    )
+    history_rows = []
+    for _, row in history_summary.iterrows():
+        history_rows.append(
+            "| {municipality} | {matched_sections} | {median_hhi_2018:.4f} | "
+            "{median_hhi_2022:.4f} | {median_hhi_2026:.4f} | "
+            "{median_delta_2018_2022:+.4f} | {median_delta_2022_2026:+.4f} |".format(
+                municipality=row["municipality"],
+                matched_sections=int(row["matched_sections"]),
+                median_hhi_2018=float(row["median_hhi_2018"]),
+                median_hhi_2022=float(row["median_hhi_2022"]),
+                median_hhi_2026=float(row["median_hhi_2026"]),
+                median_delta_2018_2022=float(row["median_delta_2018_2022"]),
+                median_delta_2022_2026=float(row["median_delta_2022_2026"]),
+            )
+        )
+    history_table = "\n".join(
+        [
+            "| Município | Seções pareadas nos 3 anos | HHI mediano 2018 | HHI mediano 2022 | HHI mediano 2026 | Δ HHI 2018-2022 | Δ HHI 2022-2026 |",
+            "|---|---:|---:|---:|---:|---:|---:|",
+            *history_rows,
+        ]
+    )
 
-    table_anomalies_md = ""
-    if not top_anomalies.empty:
-        cols = ["section_id", "synthetic_pattern", "anomaly_score", "share_candidate", "turnout_rate"]
-        existing = [c for c in cols if c in top_anomalies.columns]
-        if existing:
-            table_anomalies_md = top_anomalies[existing].head(5).to_markdown(index=False)
+    summary = f"""# Relatório Técnico: Resultados Eleitorais — Análise Descritiva
 
-    summary = f"""# Relatório Técnico: Integridade Eleitoral e Anomalias Espaciais
-
-## 1. Visão Geral e Escopo Metodológico
-- **Eleição / Ano:** 2026 (Recorte geográfico inicial: Niterói e São Gonçalo - RJ)
-- **Total de Seções Analisadas:** {metrics.get('total_sections', 200)}
-- **Seções Sinalizadas com Desvio Estatístico:** {metrics.get('flagged_sections', 10)}
-- **Padrões Identificados:** {metrics.get('patterns_detected', ['coercion_compatible', 'purchase_compatible'])}
+## 1. Escopo e resultados descritivos
+- **Eleição:** 2026, 1º turno, Governador.
+- **Recorte:** Niterói e São Gonçalo (RJ).
+- **Seções processadas:** {metrics.get('total_sections', 0)}.
+- **Votos válidos:** {metrics.get('valid_votes', 0)}.
+- **Votos em branco:** {metrics.get('blank_votes', 0)}.
+- **Votos nulos:** {metrics.get('null_votes', 0)}.
+- **Seções com histórico de 2018:** {metrics.get('history_2018_coverage', 0)}.
+- **Seções com histórico de 2022:** {metrics.get('history_2022_coverage', 0)}.
+- **Seções incluídas no modelo:** {metrics.get('history_complete_sections', 0)}.
+- **Outliers estatísticos sinalizados:** {metrics.get('statistical_outliers', 0)}.
 
 ---
 
-## 2. Fontes de Dados Oficiais e Rastreabilidade
-Para garantir total auditabilidade e reprodutibilidade, os dados eleitorais provêm de canais oficiais validados:
-- **Repositório Oficial (TSE):** [Dados Abertos TSE - Resultados 2026](https://dadosabertos.tse.jus.br/dataset/resultados-2026)
-- **URL de Download Direto (ZIP RJ):** [Relatório de Totalização - RJ](https://cdn.tse.jus.br/estatistica/sead/odsele/relatorio_resultado_totalizacao/Relatorio_Resultado_Totalizacao_2026_RJ.zip)
-- **CheckSum SHA-256 Oficial:** `09185017b95536bdb10c5d5b78b740413f26ee1811952a638ac8aacd95062969`
-- **Consulta via BigQuery (Base dos Dados):** Tabela *Resultados por Candidato e Seção Eleitoral* (ID da Tabela: `451fc2d9-ffe7-4cd3-880b-3fe3784392e7`). Consulta restrita ao ano 2026, UF `RJ`, municípios de Niterói e São Gonçalo.
+## 2. Fontes e método
+- **Fontes:** [TSE 2018](https://dadosabertos.tse.jus.br/dataset/resultados-2018), [TSE 2022](https://dadosabertos.tse.jus.br/dataset/resultados-2022) e [TSE 2026](https://dadosabertos.tse.jus.br/dataset/resultados-2026), votação por seção do RJ.
+- Os votos são agregados por município, zona, seção e número de votação; o histórico é associado pela chave município TSE/zona/seção.
+- Votos válidos são somados para candidaturas; os códigos 95 e 96 são tratados como votos em branco e nulos, respectivamente.
+- `share_candidate` é a proporção de votos válidos do candidato mais votado na seção.
+- `concentration_index` é o índice Herfindahl-Hirschman (HHI), calculado pela soma dos quadrados das proporções de votos válidos de cada candidatura.
+- `delta_historico` é a diferença entre o HHI de 2026 e 2022; `delta_historico_previo` é a diferença entre 2022 e 2018.
+- A comparação histórica mede concentração, não acompanha o mesmo candidato entre eleições; a oferta de candidaturas pode variar.
+- Isolation Forest usa `share_candidate`, HHI de 2026 e as duas variações históricas, com padronização, contaminação de 5% e semente fixa 42. Um outlier estatístico não é evidência de irregularidade.
 
 ---
 
-## 3. Justificativa Metodológica e Robustez Quantitativa das Anomalias
-As classificações sinalizadas no modelo baseiam-se em rigor estatístico e espacial (Isolation Forest com contaminação de 5% e Estatística LISA com k=5 vizinhos), cruzando os boletins de urna oficiais do TSE (2026) com o baseline do ciclo eleitoral anterior (2022). Os parâmetros quantitativos e critérios de robustez são:
-- **Coação Compatível (`coercion_compatible`):** 
-  - **Critério Quantitativo:** Seções eleitorais onde a concentração de votos do candidato (`share_candidate`) ultrapassa os percentis superiores da distribuição municipal e o índice de concentração espacial (`concentration_index`) aponta um aglomerado estatisticamente significativo do tipo *High-High* (LISA p < 0.05).
-  - **Justificativa:** Demonstra persistência territorial e isolamento de preferências, padrão investigado como compatível com restrições à pluralidade de sufrágio.
-- **Compra de Votos Compatível (`purchase_compatible`):**
-  - **Critério Quantitativo:** Seções que registram **saltos quantitativos na variação histórica (`delta_historico`) superiores a +30%** em relação à eleição anterior de 2022, combinados com picos anômalos na taxa de comparecimento (`turnout_rate` acima de 85%).
-  - **Justificativa:** O desvio acentuado no comparecimento aliado a saltos bruscos de votação pontual afasta a flutuação estatística normal, indicando potenciais operações de mobilização direcionada ou incentivos econômicos de sufrágio.
+## 3. Resumo por município
+{municipality_table}
 
 ---
 
-## 4. Evidências Empíricas: Seções Eleitorais com Anomalias Estatísticas
-Abaixo estão detalhadas as principais seções eleitorais que apresentaram desvios acentuados em concentração de votos e comparecimento:
+## 4. Comparação histórica
+{history_table}
 
-{table_anomalies_md if table_anomalies_md else "*Dados não disponíveis.*"}
-
----
-
-## 5. Referências Bibliográficas e Estatísticas
-1. **Estatística Espacial:**
-   - [Anselin (1995)](https://doi.org/10.1111/j.1538-4632.1995.tb00338.x) *Local Indicators of Spatial Association—LISA*. Geographical Analysis, 1995.
-2. **Aprendizado de Máquina e Detecção de Outliers:**
-   - [Liu et al. (2008)](https://doi.org/10.1109/ICDM.2008.60) *Isolation Forest*. ICDM, 2008.
-   - [Hastie et al. (2009)](https://web.stanford.edu/~hastie/ElemStatLearn/) *The Elements of Statistical Learning*. Springer.
+As medianas históricas acima usam apenas seções pareadas nos três anos para manter a mesma base de comparação.
 
 ---
 
-## 6. Considerações Éticas e Limitações
-Nenhuma das evidências estatísticas constitui prova jurídica ou criminal. O modelo gera escores de risco orientados exclusivamente a subsidiar auditorias humanas responsáveis, em total conformidade com a privacidade e a segurança pública.
+## 5. Limitações
+O pareamento histórico usa somente município TSE, zona e seção; alterações de limites, numeração e quantidade de candidaturas podem reduzir a cobertura ou afetar a comparabilidade do HHI. O arquivo não fornece comparecimento/abstenção nem coordenadas confiáveis, portanto o pipeline não calcula taxa de comparecimento ou LISA. O modelo não classifica coação, compra de votos ou qualquer ilícito.
+
+---
+
+## 6. Considerações éticas
+Concentração e outliers estatísticos são apenas descrições de resultados agregados; não demonstram irregularidade, intenção ou comportamento individual. Qualquer análise posterior deve incluir validação metodológica e revisão humana, e não deve publicar listas acusatórias nem dados pessoais.
 """
     return summary
 

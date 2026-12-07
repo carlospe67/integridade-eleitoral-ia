@@ -1,0 +1,4 @@
+contamination,if_outliers,lof_outliers,ocsvm_outliers,consensus_ge2,consensus_all3
+0.01,30,30,34,19,9
+0.03,90,90,90,77,32
+0.05,150,150,149,131,51

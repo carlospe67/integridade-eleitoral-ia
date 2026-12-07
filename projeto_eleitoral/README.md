@@ -1,173 +1,71 @@
-# Detecção de Anomalias Espaciais e Integridade Eleitoral
+# Detecção Não Supervisionada de Anomalias Estatísticas em Resultados Eleitorais Agregados por Seção
 
 ## Identificação
 
+- **Instituição:** Universidade Federal Fluminense (UFF) — Escola de Engenharia
+- **Programa:** Doutorado Profissional em Montagem Industrial
 - **Disciplina:** Inteligência Artificial: Fundamentos e Aplicações
-- **Instituição:** Universidade Federal Fluminense (UFF)
-- **Professor:** João Felipe Mitre
-- **Modalidade:** projeto individual
+- **Aluno:** Carlos Augusto Pereira (projeto individual)
+- **Professor:** Prof. Dr. João Felipe Mitre
+- **Repositório GitHub:** https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral
+- **Mapa Interativo (HTML — Google Maps):** [Visualizar mapa online via HTMLPreview](https://htmlpreview.github.io/?https://github.com/carlospe67/integridade-eleitoral-ia/blob/master/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html) (`outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html`)
 
-## Problema
+## Problema e Objetivo
 
-Investigar de forma exploratória e objetiva se padrões estatísticos atípicos em resultados eleitorais agregados por seção podem indicar sinais compatíveis com **coação territorial** ou **compra de votos** em localidades influenciadas por organizações criminosas nos municípios de **Niterói** e **São Gonçalo (RJ)** nas eleições de **2026**.
+Desenvolver, validar e comparar um pipeline reproduzível em Python para detecção não supervisionada de anomalias estatísticas em resultados eleitorais agregados por seção para **Governador (1º turno)** nos municípios de **Niterói** e **São Gonçalo (RJ)**, integrando séries históricas oficiais do TSE de **2018, 2022 e 2026**.
 
-O projeto considera o conflito entre a auditabilidade pública dos resultados e a proteção dos eleitores. Uma anomalia estatística não constitui prova de crime: os resultados geram escores de risco para priorizar auditorias, sem classificar pessoas ou comunidades.
+> **Premissa ética e estatística:** Uma anomalia estatística em resultados agregados **não constitui prova de crime, coação ou compra de votos**. O pipeline gera escores exploratórios e consenso entre algoritmos apenas para priorizar auditorias técnicas e revisão humana especializada.
 
-## Objetivo geral
+## Dados e Pré-Processamento
 
-Desenvolver um pipeline em Python que combine engenharia de atributos espaciais e detecção não supervisionada de anomalias para analisar padrões eleitorais, além de simular alternativas de agregação e privacidade na divulgação dos resultados.
+1. **Dados reais oficiais (TSE):** `votacao_secao_2018_RJ.csv`, `votacao_secao_2022_RJ.csv` e `votacao_secao_2026_RJ.csv` (1º turno, Governador, Niterói e São Gonçalo).
+   - Leitura em blocos (`chunksize = 250.000`, `cp1252`), separação de brancos (`95`) e nulos (`96`), e pareamento pela chave `(CD_MUNICIPIO, NR_ZONA, NR_SECAO)`.
+   - Cobertura: **2.982 de 3.346 seções (89,1%)** com série histórica completa nos 3 pleitos; as 364 seções sem histórico completo ficam fora do modelo sem imputação artificial.
+   - Atributos padronizados (`StandardScaler`): `share_candidate`, `concentration_index` (HHI 2026), `delta_historico` (HHI 2026 − 2022) e `delta_historico_previo` (HHI 2022 − 2018).
+2. **Benchmark sintético controlado (`src/synthetic_pipeline.py`):** 200 seções simuladas (semente `42`) com 10 anomalias injetadas conhecidas (*ground truth*), usado para avaliação supervisionada (Acurácia, Precisão, Recall, F1-Score, ROC-AUC, Erro Tipo I e Erro Tipo II).
 
-## Objetivos específicos
+## Modelos Comparados
 
-1. Calcular indicadores de concentração de votos, comparecimento e variação histórica.
-2. Identificar outliers espaciais e temporais em dados eleitorais agregados.
-3. Comparar a divulgação hipergranular com alternativas de agregação espacial e privacidade diferencial simulada.
-4. Produzir uma análise técnica e ética com resultados reproduzíveis.
+Foram comparados três paradigmas distintos do `scikit-learn` (contaminação nominal de `5%`, além de análise de sensibilidade em `1%`, `3%` e `5%`):
 
-## Perguntas de pesquisa
+1. **Isolation Forest** (`n_estimators=200`, `random_state=42`)
+2. **Local Outlier Factor — LOF** (`n_neighbors=20`)
+3. **One-Class SVM** (`kernel="rbf"`, `nu=0.05`, `gamma="scale"`)
+4. **Critério de Consenso:** Parcial (`>=2 de 3`) e Unânime (`3 de 3`).
 
-- Quais combinações de concentração de votos, comparecimento e mudança histórica produzem os maiores escores de anomalia?
-- Como preservar a auditabilidade da totalização sem expor desnecessariamente padrões locais vulneráveis à coação?
+## Principais Resultados
 
-## Dados previstos
+- **Benchmark Sintético (`n = 200`; 10 anômalas):** LOF (`F1 = 1,00`, `FP = 0`, `FN = 0`) e Isolation Forest (`F1 = 0,90`, `ROC-AUC = 0,9995`, `FP = 1`, `FN = 1`) superaram amplamente One-Class SVM (`F1 = 0,38`, `FP = 11`, `FN = 5`). O Consenso `>=2/3` manteve `F1 = 0,90`.
+- **Dados Reais TSE (`n = 2.982` seções pareadas):**
+  - O HHI mediano praticamente dobrou entre 2018 e 2026 em Niterói (`0,2298 → 0,4411`) e São Gonçalo (`0,2228 → 0,4785`).
+  - O Consenso Unânime (`3/3`) focalizou **51 seções prioritárias (1,71%)**, com HHI mediano de `0,5174` e participação mediana do líder de `66,23%`.
+  - Na agregação geográfica por Zona Eleitoral (11 zonas), as **Zonas 132 (8,2%; 13 unânimes)** e **133 (7,7%; 10 unânimes)** de São Gonçalo reuniram **82,1%** dos alertas unânimes do município, contrastando com a **Zona 68 (0,8%; 0 unânimes)**.
 
-- Resultados eleitorais e boletins de urna disponibilizados pelo TSE.
-- Histórico de eleições e perfil agregado do eleitorado, quando disponível.
-- Coordenadas ou endereços de locais de votação, com geocodificação documentada.
-- Bases públicas e acadêmicas sobre conflitos territoriais, quando licenciadas e metodologicamente compatíveis.
-
-O projeto opera com dados eleitorais oficiais e conjuntos de dados locais anonimizados ou sintéticos.
-
-## Pipeline metodológico
-
-### 1. Preparação e qualidade dos dados
-
-Padronização de identificadores, tratamento de valores ausentes, documentação das fontes, verificação de cobertura e separação entre dados de desenvolvimento e avaliação.
-
-### 2. Engenharia de atributos espaciais
-
-Cálculo de participação, concentração, comparecimento, abstenção e variações históricas. Quando houver geometria confiável, aplicação de estatística espacial exploratória, incluindo Moran local/LISA, com registro das escolhas de vizinhança.
-
-### 3. Detecção de anomalias
-
-Avaliação de métodos não supervisionados, começando por regras estatísticas interpretáveis e Isolation Forest. DBSCAN ou outro método espacial poderá ser usado como análise complementar. Os módulos e suas respectivas justificativas metodológicas são tratados como:
-
-- **Coação compatível (`coercion_compatible`):** 
-  - **O que identifica:** Seções eleitorais que apresentam concentração extrema e espacialmente persistente de votos em um único candidato (`share_candidate` e `concentration_index` muito acima da média municipal), formando aglomerados espaciais do tipo *High-High*.
-  - **Justificativa estatística:** Na literatura de integridade eleitoral, a hiperconcentração de votos em territórios específicos — especialmente em áreas vulneráveis à influência territorial de grupos armados — é estudada como um indicador estatístico compatível com a restrição à pluralidade de escolha e controle territorial, sem afirmar causalidade direta. O modelo destaca essas seções para priorizar auditorias.
-
-- **Compra de votos compatível (`purchase_compatible`):**
-  - **O que identifica:** Seções que combinam saltos atípicos na variação histórica de votos (`delta_historico`) com taxas de comparecimento anômalas (`turnout_rate` significativamente superior à média regional ou à abstenção histórica).
-  - **Justificativa estatística:** Desvios abruptos na taxa de comparecimento (quando eleitores que tradicionalmente se abstêm comparecem em massa a uma seção específica) associados a saltos repentinos de votação são investigados na ciência política como potenciais indícios de mobilização atípica, transporte direcionado de eleitores ou incentivos econômicos (compra de votos) para impulsionar a votação em redutos estratégicos.
-
-### 4. Cruzamento e visualização
-
-Integração dos escores em nível regional, mapas e gráficos com intervalos ou indicadores de incerteza. Nenhum resultado será apresentado como identificação de autores, eleitores ou comunidades.
-
-### 5. Mitigação simulada
-
-Comparação entre resultados por seção e versões agregadas por área, além de uma simulação de ruído calibrado. A apuração oficial não será alterada; a simulação serve apenas para discutir o compromisso entre auditabilidade, utilidade analítica e proteção contra coação.
-
-## Ferramentas e blocos de construção
-
-O projeto reutiliza bibliotecas consolidadas em vez de reimplementar algoritmos de análise de dados. As dependências específicas estão em [requirements.txt](requirements.txt).
-
-- **Dados eleitorais:** `basedosdados` para consultas às tabelas tratadas, quando o acesso e a fonte forem adequados; dados brutos do TSE continuam sendo a referência de conferência.
-- **Geoprocessamento:** `geopandas`, `shapely`, `libpysal` e `esda` para operações espaciais e Moran local/LISA.
-- **Anomalias:** `scikit-learn` e `pyod`, começando por Isolation Forest e mantendo métodos complementares como análise de sensibilidade.
-- **Visualização e experimentação:** `pandas`, `numpy`, `matplotlib`, `seaborn`, `plotly` e Jupyter.
-
-O uso dessas ferramentas será descrito no relatório, incluindo versões, fontes, licenças, parâmetros e limitações. A adoção de um pacote pronto não substitui a validação dos dados, a avaliação dos modelos nem a interpretação crítica dos resultados.
-
-## Estrutura inicial
-
-- `src/`: pipeline executável e módulos reutilizáveis.
-- `tests/`: testes automatizados.
-- `data/`: dados brutos e processados; o experimento inicial é sintético.
-- `outputs/`: resultados gerados localmente.
-- `notebooks/`: análises exploratórias e figuras do relatório.
-- `relatorio/`, `slides/` e `video/`: materiais dos entregáveis.
-
-## Primeiro experimento
-
-Crie um ambiente virtual e instale as dependências do projeto:
+## Como Reproduzir
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r projeto_eleitoral\requirements-dev.txt
-```
-
-Execute o experimento sintético a partir da raiz do workspace:
-
-```powershell
+# 1. Benchmark sintético (3 modelos + métricas)
 python projeto_eleitoral\src\synthetic_pipeline.py
-python -m pytest projeto_eleitoral\tests\test_synthetic_pipeline.py -q
+
+# 2. Pipeline real TSE (3 modelos + concordância + sensibilidade + zonas)
+python projeto_eleitoral\src\main_pipeline.py --output-dir projeto_eleitoral\outputs\final_3models
+
+# 3. Figuras (300 DPI) e mapas interativos HTML
+python projeto_eleitoral\src\generate_deliverable_figures.py
+
+# 4. Relatório DOCX, Pré-Projeto DOCX e Slides PPTX
+python projeto_eleitoral\src\build_pre_projeto_docx.py
+python projeto_eleitoral\src\build_report_docx.py
+python projeto_eleitoral\src\build_slides_pptx.py
+
+# 5. Testes automatizados
+python -m pytest projeto_eleitoral\tests -v
 ```
 
-Esse experimento não usa dados reais nem credenciais. Ele serve para validar a engenharia do pipeline antes da importação dos dados eleitorais oficiais.
+## Entregáveis Gerados
 
-## Estratégia de armazenamento e execução
-
-O disco `D:` foi verificado em 07/10/2026 e tinha aproximadamente 920 GB livres. Isso permite manter uma cópia temporária de trabalho, mas a política preferencial do projeto é:
-
-1. armazenar a base eleitoral bruta completa em Google Drive, Google Cloud Storage ou outro repositório autorizado;
-2. manter no computador apenas amostras, metadados, scripts e resultados agregados;
-3. não versionar arquivos brutos, tokens, cookies ou credenciais;
-4. registrar no relatório a fonte, a data de obtenção, o tamanho e o checksum dos arquivos usados.
-
-O Google Colab é uma boa opção para as etapas pesadas de geoprocessamento, especialmente quando forem necessários GPU ou mais memória. O fluxo recomendado é montar o Google Drive no Colab, executar o notebook a partir de uma cópia versionada deste projeto e gravar apenas resultados reproduzíveis no diretório de saída. O código deve continuar funcionando localmente com dados sintéticos ou uma amostra, para que o projeto não dependa exclusivamente do Colab.
-
-Neste workspace não há atualmente um conector MCP autenticado para Google Drive ou Colab. A comunicação pode ser feita por notebooks exportados, repositório Git ou armazenamento compartilhado. Credenciais de APIs devem ser inseridas diretamente no ambiente de execução, usando os mecanismos de secrets do Colab ou variáveis locais, e nunca incluídas nos notebooks ou enviadas no chat.
-
-O Drive já foi montado no Colab em `MyDrive/projeto_eleitoral`, e o manifesto inicial foi criado em `data/manifest.json`. O inventário atual registra zero arquivos brutos; nenhuma base eleitoral pesada foi importada ainda. Antes do download, devem ser definidos a eleição, o recorte geográfico, o nível de agregação e a fonte oficial.
-
-## Recorte geográfico inicial
-
-O escopo inicial está definido para a eleição de **2026**, nos municípios de **Niterói** e **São Gonçalo**, no estado do Rio de Janeiro, em nível de seção eleitoral quando esse nível estiver disponível na fonte oficial. O objetivo de expansão é cobrir posteriormente todos os municípios do estado do Rio de Janeiro.
-
-O recorte foi escolhido para limitar o custo inicial de armazenamento e processamento, permitindo validar o método em uma área conhecida antes da expansão estadual. A configuração está registrada em [data/project_scope.json](data/project_scope.json), e a fonte selecionada está em [data/source_selection.json](data/source_selection.json). O TSE já disponibiliza o recurso estadual em ZIP, com tamanho HTTP verificado de 1.295.006 bytes; o checksum será preenchido após o download direto para o Drive.
-
-### Fonte tratada para exploração
-
-Também foi confirmada na Base dos Dados a tabela **Resultados por Candidato e Seção Eleitoral**, com cobertura até 2026 e tamanho integral estimado em **76,30 GB**. Ela não deve ser baixada. A estratégia será consultar via BigQuery apenas o ano de 2026, o estado RJ, Niterói e São Gonçalo, e as colunas necessárias. A consulta exigirá autenticação no ambiente do Colab e deve registrar bytes processados, custo estimado e data da consulta.
-
-O ZIP oficial do TSE permanece como referência de validação. Os resultados da Base dos Dados só serão usados no modelo depois de comparar contagens, identificadores e totais agregados com a fonte oficial.
-
-## Avaliação
-
-- **Detecção:** inspeção de casos conhecidos ou construídos em dados sintéticos, estabilidade dos rankings e análise de sensibilidade.
-- **Espacial:** análise de autocorrelação e robustez a diferentes definições de vizinhança.
-- **Mitigação:** erro agregado, preservação de tendências e risco de reidentificação em cenários simulados.
-
-## Trabalhos Futuros e Extensões (Escopo Avançado)
-
-As seguintes frentes foram desmembradas do núcleo atual para garantir simplicidade e reprodutibilidade, sendo mantidas como propostas de expansão e trabalhos futuros:
-
-1. **Consultas Massivas em Nuvem:** Consultas otimizadas via BigQuery em bases tabulares de grande escala para análises em nível estadual completo.
-
-## Limitações e cuidados
-
-- Correlação estatística não prova coação, compra de votos ou qualquer ilícito.
-- Resultados eleitorais agregados não permitem inferir a intenção individual dos eleitores.
-- O projeto não deve publicar listas acusatórias, coordenadas sensíveis ou dados pessoais.
-
-## Entregáveis
-
-- `relatorio/`: relatório técnico em edição e versão final em PDF.
-- `slides/`: apresentação da metodologia, resultados e limitações.
-- `video/`: roteiro, materiais de apoio e registro da apresentação.
-- `notebooks/`: exploração, experimentos e geração de figuras.
-- `src/`: código reutilizável de ingestão, atributos, modelos e visualização.
-- `data/`: somente dados autorizados, anonimizados, sintéticos ou instruções de obtenção.
-
-## Referências iniciais
-
-- [HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. *The Elements of Statistical Learning*](https://web.stanford.edu/~hastie/ElemStatLearn/). 2. ed. Springer, 2009.
-- [JAMES, G. et al. *An Introduction to Statistical Learning*](https://www.statlearning.com/). 2. ed. Springer, 2021.
-- [MITCHELL, T. *Machine Learning*](https://www.mackworth.com/ml-book/). McGraw-Hill, 1997.
-- [GOODFELLOW, I.; BENGIO, Y.; COURVILLE, Y. *Deep Learning*](https://www.deeplearningbook.org/). MIT Press, 2016.
-- [VANDERPLAS, J. *Python Data Science Handbook*](https://jakevdp.github.io/PythonDataScienceHandbook/). O'Reilly, 2016.
-- [RUSSELL, S.; NORVIG, P. *Artificial Intelligence: A Modern Approach*](https://aima.cs.berkeley.edu/). 3. ed. Pearson, 2010.
-
-As referências específicas de TSE, dados territoriais e estatística espacial serão adicionadas com links diretos após a confirmação das fontes efetivamente utilizadas.
+- `relatorio/Pre_Projeto_IA_Carlos_Augusto_Pereira.docx` e `.pdf`
+- `relatorio/Relatorio_Final_IA_Carlos_Augusto_Pereira.docx` e `.pdf`
+- `slides/Apresentacao_IA_Carlos_Augusto_Pereira.pptx` e `.pdf`
+- `video/roteiro_apresentacao_20min.md`
+- `outputs/final_3models/figures/` (7 figuras PNG em 300 DPI + 3 mapas interativos HTML com Google Maps)
