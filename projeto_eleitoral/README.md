@@ -8,7 +8,7 @@
 - **Aluno:** Carlos Augusto Pereira (projeto individual)
 - **Professor:** Prof. Dr. João Felipe Mitre
 - **Repositório GitHub:** https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral
-- **Mapa Interativo (HTML — Google Maps):** [Visualizar mapa online via HTMLPreview](https://htmlpreview.github.io/?https://github.com/carlospe67/integridade-eleitoral-ia/blob/master/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html) (`outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html`)
+- **Mapa Interativo (HTML — Google Maps):** [Visualizar mapa online (GitHub Pages)](https://carlospe67.github.io/integridade-eleitoral-ia/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html) (`outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html`)
 
 ## Problema e Objetivo
 

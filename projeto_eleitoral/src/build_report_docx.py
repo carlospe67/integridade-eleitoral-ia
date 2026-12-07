@@ -733,7 +733,7 @@ def build_report() -> Path:
         "para as Zonas 72 (7,0%; 6 unânimes) e 144 (5,9%; 8 unânimes). Os 272 locais de votação reais podem "
         "ser explorados interativamente sobre camadas do Google Maps (com nome da escola, endereço, métricas "
         "e link direto para o Google Maps) na página HTML publicada no repositório do projeto: "
-        "https://htmlpreview.github.io/?https://github.com/carlospe67/integridade-eleitoral-ia/blob/master/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html."
+        "https://carlospe67.github.io/integridade-eleitoral-ia/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html."
     )
 
     add_heading_2(doc, "4.5 Limitações do Estudo e Considerações Éticas")
@@ -786,7 +786,7 @@ def build_report() -> Path:
         "JAMES, G.; WITTEN, D.; HASTIE, T.; TIBSHIRANI, R. An Introduction to Statistical Learning: with Applications in R. 2. ed. New York: Springer, 2021.",
         "LIU, F. T.; TING, K. M.; ZHOU, Z.-H. Isolation Forest. In: IEEE INTERNATIONAL CONFERENCE ON DATA MINING (ICDM), 8., 2008, Pisa. Proceedings [...]. Piscataway: IEEE, 2008. p. 413–422.",
         "PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, v. 12, p. 2825–2830, 2011.",
-        "PEREIRA, C. A. Integridade Eleitoral e Detecção de Anomalias com IA: repositório de código-fonte, dados sintéticos e mapas interativos HTML. GitHub, 2026. Disponível em: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral. Visualização interativa: https://htmlpreview.github.io/?https://github.com/carlospe67/integridade-eleitoral-ia/blob/master/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html. Acesso em: 7 dez. 2026.",
+        "PEREIRA, C. A. Integridade Eleitoral e Detecção de Anomalias com IA: repositório de código-fonte, dados sintéticos e mapas interativos HTML. GitHub, 2026. Disponível em: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral. Visualização interativa (GitHub Pages): https://carlospe67.github.io/integridade-eleitoral-ia/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html. Acesso em: 7 dez. 2026.",
         "SCHÖLKOPF, B.; PLATT, J. C.; SHAWE-TAYLOR, J.; SMOLA, A. J.; WILLIAMSON, R. C. Estimating the Support of a High-Dimensional Distribution. Neural Computation, v. 13, n. 7, p. 1443–1471, 2001.",
     ]
     for ref in refs:

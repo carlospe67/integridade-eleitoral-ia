@@ -3,7 +3,7 @@
 - **Aluno:** Carlos Augusto Pereira (Doutorado Profissional em Montagem Industrial — UFF)
 - **Professor:** Prof. Dr. João Felipe Mitre
 - **Repositório GitHub:** https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral
-- **Mapa Interativo Online (HTML):** https://htmlpreview.github.io/?https://github.com/carlospe67/integridade-eleitoral-ia/blob/master/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html
+- **Mapa Interativo Online (GitHub Pages):** https://carlospe67.github.io/integridade-eleitoral-ia/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html
 - **Prazo:** Quarta-feira, 09/12/2026
 - **Projeto de extensão:** Não participante (aluno de pós-graduação — dispensado do termo de anuência e da menção ao canal de extensão)
 
