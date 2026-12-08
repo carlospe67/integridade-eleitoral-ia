@@ -294,9 +294,9 @@ def build_report() -> Path:
     # ==================== RESUMO (<= 100 PALAVRAS) ====================
     resumo_texto = (
         "Este trabalho compara Isolation Forest, Local Outlier Factor e One-Class SVM na detecção "
-        "exploratória de anomalias em indicadores eleitorais agregados. A versão publicada utiliza dados "
-        "do TSE de 2018, 2022 e 2026, com 2.982 seções pareadas, e um cenário sintético controlado. "
-        "Nesse cenário, os F1 foram 0,90, 1,00 e 0,38, respectivamente. Na base eleitoral, o consenso "
+        "exploratória de anomalias em indicadores eleitorais agregados. A versão publicada usa dados "
+        "do TSE de 2018, 2022 e 2026, com 2.982 seções pareadas, e uma simulação controlada. "
+        "Na simulação, os F1 foram 0,90, 1,00 e 0,38, respectivamente. Na base eleitoral, o consenso "
         "unânime sinalizou 51 seções (1,71%). Sem rótulos independentes, concordância não comprova "
         "irregularidade. O projeto relaciona aprendizagem de máquina, avaliação e visualização, com "
         "explicitação dos limites interpretativos."
@@ -346,31 +346,27 @@ def build_report() -> Path:
     add_heading_1(doc, "1. INTRODUÇÃO E CONTEXTUALIZAÇÃO")
     add_body(
         doc,
-        "A transparência na divulgação de resultados eleitorais em nível granular — especialmente por "
-        "seção eleitoral — constitui um pilar da auditabilidade democrática, permitindo que pesquisadores, "
-        "instituições de controle e a sociedade civil verifiquem a consistência da totalização pública. "
-        "No Brasil, o Tribunal Superior Eleitoral (TSE) disponibiliza abertamente séries históricas detalhadas "
-        "de votação por seção, viabilizando análises quantitativas reproduzíveis em larga escala."
+        "A divulgação de resultados eleitorais por seção é uma das bases da auditabilidade pública. "
+        "No Brasil, o Tribunal Superior Eleitoral (TSE) disponibiliza séries históricas abertas de "
+        "votação por seção, o que permite a pesquisadores e instituições verificar a consistência "
+        "da totalização com código reproduzível."
     )
     add_body(
         doc,
-        "Entretanto, em regiões metropolitanas densamente povoadas e marcadas por dinâmicas socioespaciais "
-        "complexas, como o eixo Niterói–São Gonçalo no Estado do Rio de Janeiro, a simples inspeção visual "
-        "ou manual de milhares de seções eleitorais é operacionalmente inviável. Somente nesses dois "
-        "municípios, o 1º turno para Governador em 2026 envolveu 3.346 seções e 740.269 votos válidos. "
-        "Nesse contexto, técnicas de aprendizado de máquina não supervisionado para detecção de anomalias "
-        "oferecem uma abordagem sistemática, objetiva e auditável para identificar desvios estatísticos "
-        "multivariados que mereçam priorização em revisões técnicas."
+        "Em regiões metropolitanas populosas, como o eixo Niterói e São Gonçalo (RJ), a inspeção "
+        "manual de milhares de seções não é viável. Somente nesses dois municípios, o 1º turno para "
+        "Governador em 2026 reuniu 3.346 seções e 740.269 votos válidos. Métodos de aprendizado de "
+        "máquina não supervisionado oferecem uma forma sistemática e reproduzível de identificar "
+        "combinações atípicas de indicadores eleitorais para análise técnica."
     )
     add_body(
         doc,
-        "É fundamental estabelecer desde o início o escopo ético e estatístico deste estudo: uma anomalia "
-        "estatística em resultados agregados por seção não constitui prova de irregularidade, coação ou "
-        "compra de votos. Fenômenos legítimos — como forte identificação comunitária com lideranças locais, "
-        "mudanças na oferta de candidaturas entre pleitos ou rezoneamento eleitoral — também produzem alta "
-        "concentração ou saltos históricos. O papel dos modelos de Inteligência Artificial aqui empregados "
-        "é exclusivamente gerar escores quantitativos de atipicidade e consenso entre algoritmos para apoiar "
-        "triagem técnica e discussão metodológica, sem jamais classificar eleitores ou comunidades."
+        "Uma anomalia estatística em resultados agregados por seção não é prova de irregularidade, "
+        "coação ou compra de votos. Fenômenos legítimos (como forte identificação local com uma "
+        "liderança, mudanças na oferta de candidaturas entre pleitos ou rezoneamento eleitoral) "
+        "também geram alta concentração ou saltos históricos. Os modelos usados neste estudo geram "
+        "apenas escores exploratórios de atipicidade e listas de consenso para discussão metodológica, "
+        "sem classificar eleitores ou comunidades."
     )
 
     # ==================== 2. DESCRIÇÃO DO PROBLEMA ESTUDADO ====================
@@ -378,40 +374,39 @@ def build_report() -> Path:
     add_body(
         doc,
         "O objetivo central é comparar o comportamento de três métodos de aprendizagem de máquina para "
-        "detecção de anomalias em indicadores eleitorais agregados, utilizando dados públicos e um "
-        "experimento sintético controlado, com análise dos mecanismos, parâmetros, concordância, "
-        "sensibilidade e limitações interpretativas. O domínio de aplicação é o primeiro turno para "
-        "Governador em Niterói e São Gonçalo, integrando os pleitos de 2018, 2022 e 2026. A finalidade "
-        "acadêmica é estudar os algoritmos e sua avaliação, não comprovar irregularidades eleitorais."
+        "detecção de anomalias em indicadores eleitorais agregados, usando dados públicos e uma "
+        "simulação controlada, com análise de mecanismos, parâmetros, concordância, sensibilidade e "
+        "limites interpretativos. O domínio de aplicação é o 1º turno para Governador em Niterói e "
+        "São Gonçalo, integrando 2018, 2022 e 2026. A finalidade acadêmica é estudar os algoritmos e "
+        "sua avaliação, não comprovar irregularidades eleitorais."
     )
     add_body(
         doc,
-        "Do ponto de vista técnico e prático, o problema impõe três desafios principais que justificam o uso "
-        "de múltiplos algoritmos de detecção de anomalias:"
+        "O problema envolve três desafios que justificam o uso de múltiplos detectores:"
     )
     add_bullet(
         doc,
         "Ausência de rótulos reais (aprendizado não supervisionado): ",
-        "Nos dados oficiais do TSE não existe uma variável-alvo indicando quais seções sofreram interferência "
-        "ou anomalia real. Por isso, a avaliação rigorosa exige duas frentes complementares: um benchmark "
-        "sintético controlado (com anomalias injetadas conhecidas) e métricas de concordância e sensibilidade "
-        "entre famílias distintas de modelos nos dados reais.",
+        "Nos dados oficiais do TSE não há variável-alvo indicando quais seções tiveram anomalia real. "
+        "Por isso, a avaliação usa duas frentes: uma simulação controlada (com alterações injetadas "
+        "conhecidas) e métricas de concordância e sensibilidade entre famílias distintas de modelos "
+        "nos dados reais.",
     )
     add_bullet(
         doc,
         "Natureza multivariada e histórica: ",
         "Os atributos combinam participação do mais votado, concentração dos votos e mudanças entre pleitos. "
         "A mesma chave município/zona/seção não garante a mesma composição do eleitorado ao longo do tempo. "
-        "O ajuste global não controla automaticamente diferenças legítimas entre territórios; as mudanças "
-        "observadas não permitem estabelecer causalidade.",
+        "O ajuste global não controla automaticamente diferenças legítimas entre territórios, e as mudanças "
+        "observadas não estabelecem causalidade.",
     )
     add_bullet(
         doc,
         "Sensibilidade e falsos positivos: ",
-        "No cenário sintético, falsos positivos representam observações não alteradas que foram sinalizadas; "
-        "falsos negativos são alterações injetadas não identificadas. Nos dados eleitorais sem rótulos "
-        "independentes, esses erros não podem ser diretamente medidos. O consenso torna a seleção mais "
-        "restritiva, sem garantia de maior precisão ou de redução do viés.",
+        "Na simulação, falsos positivos são observações não alteradas que foram sinalizadas; falsos "
+        "negativos são alterações injetadas que o detector não encontrou. Nos dados eleitorais sem "
+        "rótulos independentes, esses erros não podem ser medidos diretamente. O consenso torna a "
+        "seleção mais restritiva, sem garantir maior precisão ou redução de viés.",
     )
 
     # ==================== 3. DESCRIÇÃO DOS MÉTODOS EMPREGADOS ====================
@@ -467,10 +462,10 @@ def build_report() -> Path:
     add_bullet(doc, "Variação histórica prévia (delta_historico_previo): ", "diferença HHI_2022 − HHI_2018, capturando a trajetória anterior da seção.")
     add_body(
         doc,
-        "Das 3.346 seções registradas em 2026, 3.173 possuíam correspondência em 2018 e 3.043 em 2022, "
+        "Das 3.346 seções registradas em 2026, 3.173 tinham correspondência em 2018 e 3.043 em 2022, "
         "resultando em 2.982 seções com série histórica completa nos três pleitos (89,1% de cobertura). "
-        "As 364 seções sem histórico completo foram explicitamente excluídas da modelagem e contabilizadas "
-        "à parte, sem imputação artificial. Antes do treinamento dos modelos, os quatro atributos foram "
+        "As 364 seções sem histórico completo ficaram fora da modelagem e foram contabilizadas à parte, "
+        "sem imputação artificial. Antes do treinamento dos modelos, os quatro atributos foram "
         "padronizados via z-score (StandardScaler, média zero e desvio-padrão unitário)."
     )
 
@@ -534,15 +529,15 @@ def build_report() -> Path:
     # ==================== 4. RESULTADOS E DISCUSSÃO ====================
     add_heading_1(doc, "4. DESCRIÇÃO DOS RESULTADOS OBTIDOS E DISCUSSÃO")
 
-    add_heading_2(doc, "4.1 Validação no Benchmark Sintético Controlado")
+    add_heading_2(doc, "4.1 Validação na Simulação Controlada")
     add_body(
         doc,
-        "A Tabela 1 e a Figura 1 registram os resultados publicados do cenário sintético controlado (200 seções, "
-        "10 alterações injetadas). LOF apresentou F1 = 1,00 e ROC-AUC = 1,00, com zero falsos positivos e "
-        "falsos negativos. Isolation Forest apresentou F1 = 0,90 e ROC-AUC = 0,9995, com 1 falso positivo e "
-        "1 falso negativo. One-Class SVM apresentou F1 = 0,38, com 11 falsos positivos e 5 falsos negativos. "
-        "A comparação é restrita a esta simulação e a estas configurações: não demonstra superioridade geral. "
-        "A causa do desempenho da SVM não foi isolada experimentalmente."
+        "A Tabela 1 e a Figura 1 registram os resultados publicados da simulação controlada (200 seções, "
+        "10 alterações injetadas). O LOF atingiu F1 = 1,00 e ROC-AUC = 1,00, sem falsos positivos nem "
+        "falsos negativos. O Isolation Forest teve F1 = 0,90 e ROC-AUC = 0,9995, com 1 falso positivo e "
+        "1 falso negativo. A One-Class SVM ficou em F1 = 0,38, com 11 falsos positivos e 5 falsos negativos. "
+        "A comparação vale apenas para esta simulação e estas configurações: não demonstra superioridade "
+        "geral. A causa do desempenho da SVM não foi isolada experimentalmente."
     )
 
     t1_rows = []
@@ -587,16 +582,16 @@ def build_report() -> Path:
     add_heading_2(doc, "4.2 Análise Descritiva e Evolução Histórica (Dados Reais TSE 2018–2026)")
     add_body(
         doc,
-        "Nos dados oficiais de 2026 (Tabela 2), São Gonçalo concentra maior volume eleitoral (2.019 seções e "
-        "440.784 votos válidos) e apresenta mediana de participação do candidato mais votado (59,80%) e de "
-        "HHI (0,4773) superiores às de Niterói (52,00% e 0,4400, respectivamente). A Tabela 3 e a Figura 3 "
-        "evidenciam uma tendência estrutural marcante de aumento da concentração eleitoral nos dois municípios "
-        "ao longo dos três pleitos: o HHI mediano praticamente dobrou entre 2018 e 2026 — passando de 0,2298 "
-        "para 0,4411 em Niterói (+0,2113 acumulado) e de 0,2228 para 0,4785 em São Gonçalo (+0,2557 acumulado). "
-        "Esse achado reforça a importância de incluir a variação histórica no modelo, mas não estabelece a causa "
-        "da mudança: o HHI depende da quantidade e da distribuição das candidaturas. A Tabela 2 usa a base "
-        "principal e a Tabela 3 o subconjunto pareado. As colunas ΔHHI apresentam medianas das diferenças por "
-        "seção, não diferenças entre medianas; essas operações não são equivalentes."
+        "Nos dados oficiais de 2026 (Tabela 2), São Gonçalo concentra o maior volume eleitoral (2.019 seções "
+        "e 440.784 votos válidos) e tem mediana de participação do candidato mais votado (59,80%) e de HHI "
+        "(0,4773) acima das de Niterói (52,00% e 0,4400). A Tabela 3 e a Figura 3 mostram o aumento da "
+        "concentração eleitoral nos dois municípios ao longo dos três pleitos: o HHI mediano praticamente "
+        "dobrou entre 2018 e 2026, passando de 0,2298 para 0,4411 em Niterói (+0,2113 acumulado) e de 0,2228 "
+        "para 0,4785 em São Gonçalo (+0,2557 acumulado). Esse dado justifica incluir a variação histórica "
+        "no modelo, mas não estabelece a causa da mudança, já que o HHI depende da quantidade e da "
+        "distribuição das candidaturas. A Tabela 2 usa a base principal e a Tabela 3 o subconjunto pareado. "
+        "As colunas ΔHHI trazem medianas das diferenças por seção, não diferenças entre medianas; essas "
+        "operações não são equivalentes."
     )
 
     add_styled_table(
@@ -632,14 +627,13 @@ def build_report() -> Path:
     add_heading_2(doc, "4.3 Comparação dos Três Modelos e Consenso nos Dados Reais do TSE")
     add_body(
         doc,
-        "A aplicação dos três modelos às 2.982 seções com histórico completo (Tabela 4) evidencia diferenças "
-        "importantes de comportamento algorítmico. Enquanto o Isolation Forest seleciona um conjunto de 150 "
-        "seções fortemente deslocado para extremos de concentração (HHI mediano de 0,5455 e participação "
-        "mediana do mais votado de 69,08%), LOF e One-Class SVM sinalizam outras combinações dos atributos, "
-        "por mecanismos diferentes: densidade local no LOF e fronteira de uma classe na SVM (HHI mediano de "
-        "0,4704 e 0,4793). Ao combinar os três métodos, obtêm-se 131 seções em consenso majoritário (≥2/3, "
-        "equivalentes a 4,39% da base) e um subconjunto mais restritivo de 51 seções em consenso unânime "
-        "(3/3, equivalentes a 1,71%), com HHI mediano de 0,5174 e participação mediana de 66,23%."
+        "A aplicação dos três modelos às 2.982 seções com histórico completo (Tabela 4) mostra diferenças "
+        "claras de comportamento entre os algoritmos. O Isolation Forest seleciona 150 seções concentradas "
+        "nos extremos de HHI (mediana de 0,5455 e participação mediana do líder de 69,08%). Já LOF e "
+        "One-Class SVM sinalizam outras combinações de atributos por mecanismos distintos: densidade local "
+        "no LOF e fronteira de uma classe na SVM (HHI mediano de 0,4704 e 0,4793). Combinando os três "
+        "métodos, obtêm-se 131 seções em consenso majoritário (≥2/3, ou 4,39% da base) e 51 em consenso "
+        "unânime (3/3, ou 1,71%), com HHI mediano de 0,5174 e participação mediana de 66,23%."
     )
 
     t4_rows = []
@@ -778,12 +772,13 @@ def build_report() -> Path:
     add_heading_1(doc, "5. CONCLUSÃO")
     add_body(
         doc,
-        "O aprendizado central é que isolamento, densidade local e fronteira de uma classe oferecem "
-        "perspectivas distintas sobre os mesmos atributos. No experimento sintético publicado, LOF (F1 = 1,00) "
-        "e Isolation Forest (F1 = 0,90) obtiveram melhores resultados que One-Class SVM (F1 = 0,38), sem "
-        "demonstrar superioridade geral. Na base eleitoral, o consenso majoritário reuniu 131 seções (4,39%) "
-        "e o unânime 51 (1,71%): são conjuntos exploratórios, não provas de irregularidade. O projeto atende "
-        "à ementa pela aplicação e avaliação de aprendizagem de máquina e pela visualização dos resultados."
+        "A conclusão principal é que isolamento, densidade local e fronteira de uma classe enxergam "
+        "aspectos distintos nos mesmos quatro atributos. Na simulação publicada, LOF (F1 = 1,00) e "
+        "Isolation Forest (F1 = 0,90) tiveram desempenho superior ao da One-Class SVM (F1 = 0,38), sem "
+        "demonstrar superioridade geral. Na base eleitoral, o consenso majoritário reuniu 131 seções "
+        "(4,39%) e o unânime, 51 (1,71%): são conjuntos exploratórios, não provas de irregularidade. "
+        "O projeto atende à ementa pela aplicação e avaliação de aprendizagem de máquina e pela "
+        "visualização dos resultados."
     )
     add_body(
         doc,
