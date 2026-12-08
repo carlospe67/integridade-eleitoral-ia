@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import qrcode
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
@@ -548,12 +549,38 @@ def build_presentation() -> Path:
     s20 = prs.slides.add_slide(blank)
     add_header(s20, "Demonstração do Mapa Interativo (HTML / Google Maps)", "Visualização exploratória dos 272 locais de votação reais com camadas do Google Maps", logo_path, 21, TOTAL)
     s20.shapes.add_picture(str(fig_dir / "fig8_demo_mapa_interativo_html.jpg"), Inches(0.55), Inches(1.18), width=Inches(8.55))
-    add_hyperlink_bullets(s20, 9.35, 1.45, 3.55, 5.2, [
-        ("Camadas do mapa: ", "Google Maps (Ruas) e Google Maps (Satélite + Ruas), com filtros por nível de consenso.", None),
-        ("Popup detalhado: ", "Exibe escola, endereço oficial do TSE, seções pareadas, HHI mediano, participação líder, ΔHHI e link para o Google Maps.", None),
-        ("Caráter exploratório: ", "Ferramenta de visualização de resultados - não atribui irregularidade a escolas ou territórios.", None),
-        ("Acesso direto: ", "Clique aqui para abrir o mapa HTML interativo", map_html_url),
-    ], font_size=13.5)
+    add_hyperlink_bullets(s20, 9.35, 1.25, 3.60, 3.35, [
+        ("Camadas: ", "Google Maps (Ruas) e Satélite + Ruas, com filtros por consenso.", None),
+        ("Popup: ", "Escola, endereço TSE, seções pareadas, HHI, share, ΔHHI e link direto.", None),
+        ("Uso exploratório: ", "Visualização dos resultados - não atribui irregularidade.", None),
+        ("Link direto: ", "Abrir mapa HTML interativo", map_html_url),
+    ], font_size=12.5)
+
+    # Gera e insere QR Code para o mapa interativo (facilita acesso para quem assiste ao vídeo)
+    qr_path = fig_dir / "qr_mapa_interativo.png"
+    qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=10, border=2)
+    qr.add_data(map_html_url)
+    qr.make(fit=True)
+    qr_img = qr.make_image(fill_color="#143352", back_color="white")
+    qr_img.save(str(qr_path))
+
+    qr_box = s20.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.55), Inches(4.58), Inches(3.15), Inches(2.38))
+    qr_box.fill.solid()
+    qr_box.fill.fore_color.rgb = LIGHT_BG
+    qr_box.line.color.rgb = NAVY
+    qr_box.line.width = Pt(1.2)
+
+    s20.shapes.add_picture(str(qr_path), Inches(10.22), Inches(4.68), width=Inches(1.80))
+
+    qr_lbl = s20.shapes.add_textbox(Inches(9.62), Inches(6.50), Inches(3.00), Inches(0.42))
+    p_qr = qr_lbl.text_frame.paragraphs[0]
+    p_qr.alignment = PP_ALIGN.CENTER
+    r_qr = p_qr.add_run()
+    r_qr.text = "Aponte a câmera para navegar no mapa"
+    r_qr.font.name = "Arial"
+    r_qr.font.size = Pt(10.5)
+    r_qr.font.bold = True
+    r_qr.font.color.rgb = NAVY
 
     # Injeta a narração do roteiro nas Anotações (Speaker Notes) de todos os 20 slides
     for idx, slide in enumerate(prs.slides, start=1):
