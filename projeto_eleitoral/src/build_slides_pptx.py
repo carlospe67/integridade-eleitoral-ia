@@ -259,16 +259,14 @@ def build_presentation() -> Path:
 
     # ---------- SLIDE 2: AGENDA ----------
     s2 = prs.slides.add_slide(blank)
-    add_header(s2, "Agenda da Apresentação", "Estrutura alinhada ao relatório técnico (duração estimada: 22–25 minutos)", logo_path, 2, TOTAL)
-    add_bullets(s2, 0.8, 1.35, 11.7, 5.4, [
-        ("1. Contextualização e Problema: ", "Auditabilidade eleitoral, escala dos dados e escopo ético-estatístico."),
-        ("2. Dados e Pré-Processamento: ", "Bases oficiais do TSE (2018, 2022, 2026), engenharia de atributos e base sintética."),
-        ("3. Metodologia — Três Modelos de IA: ", "Isolation Forest, Local Outlier Factor (LOF), One-Class SVM e critério de consenso."),
-        ("4. Benchmark Sintético Controlado: ", "Métricas supervisionadas (Acurácia, Precisão, Recall, F1, ROC-AUC, Erros Tipo I/II) e mapa."),
-        ("5. Resultados Empíricos (TSE 2018–2026): ", "Evolução histórica do HHI, comparação entre os 3 modelos, concordância e sensibilidade."),
-        ("6. Distribuição Geográfica por Zona: ", "Mapa de Niterói e São Gonçalo e destaque territorial das zonas 132 e 133."),
-        ("7. Limitações, Ética e Conclusão: ", "Restrições da abordagem, cuidados éticos e próximos passos."),
-    ], font_size=17)
+    add_header(s2, "Da pergunta aos limites da resposta", "Estrutura alinhada ao relatório técnico (duração estimada: 22–25 minutos)", logo_path, 2, TOTAL)
+    add_bullets(s2, 0.8, 1.55, 11.7, 5.1, [
+        ("Pergunta: ", "como três algoritmos enxergam os mesmos dados?"),
+        ("Dados públicos e simulação: ", "avaliações com finalidades distintas."),
+        ("Métodos: ", "isolamento, densidade local e fronteira de uma classe."),
+        ("Resultados: ", "acertos conhecidos na simulação; concordância nos dados eleitorais."),
+        ("Ementa: ", "Aprendizagem de Máquina, Avaliação de Modelos e Visualização."),
+    ], font_size=19)
 
     # ---------- SLIDE 3: CONTEXTUALIZAÇÃO ----------
     s3 = prs.slides.add_slide(blank)
@@ -285,12 +283,12 @@ def build_presentation() -> Path:
     # ---------- SLIDE 4: PROBLEMA E JUSTIFICATIVA ----------
     s4 = prs.slides.add_slide(blank)
     add_header(s4, "2. Problema Estudado e Desafios Técnicos", "Formulação como problema de aprendizado não supervisionado multivariado", logo_path, 4, TOTAL)
-    add_bullets(s4, 0.75, 1.35, 11.8, 5.4, [
-        ("Objetivo central: ", "Desenvolver, validar e comparar um pipeline em Python para detectar seções com combinações atípicas de concentração de votos e variação histórica em Niterói e São Gonçalo."),
-        ("Desafio 1 — Ausência de ground truth real: ", "Os dados do TSE não possuem rótulo de anomalia. Solução: validação em duas etapas (benchmark sintético controlado + concordância entre 3 modelos nos dados reais)."),
-        ("Desafio 2 — Contexto histórico: ", "Alta concentração isolada pode ser estrutural; cruzar HHI de 2026 com ΔHHI (2022–2018 e 2026–2022) separa tendência regional de salto local."),
-        ("Desafio 3 — Viés algorítmico individual: ", "Modelos diferentes têm geometrias distintas de detecção. O consenso entre 3 famílias reduz falsos positivos (Erro Tipo I) na priorização de auditorias."),
-    ], font_size=16.5)
+    add_bullets(s4, 0.75, 1.45, 11.8, 5.2, [
+        ("Objetivo acadêmico: ", "Comparar três detectores de anomalias: mecanismos, parâmetros, resultados e limites em dados públicos."),
+        ("Desafio 1 — Ausência de ground truth real: ", "Simulação: gabarito conhecido. Dados eleitorais: descrição e concordância, sem medir acurácia eleitoral."),
+        ("Desafio 2 — Contexto histórico: ", "Indicadores históricos descrevem mudanças; não isolam causas nem controlam diferenças regionais."),
+        ("Desafio 3 — Viés algorítmico individual: ", "O consenso restringe a lista de alertas; não garante menor erro em dados sem gabarito."),
+    ], font_size=17)
 
     # ---------- SLIDE 5: ORIGEM DOS DADOS ----------
     s5 = prs.slides.add_slide(blank)
@@ -330,16 +328,16 @@ def build_presentation() -> Path:
     s7 = prs.slides.add_slide(blank)
     add_header(s7, "3.3 Modelos Comparados e Critério de Consenso", "Três paradigmas distintos de detecção de anomalias (scikit-learn)", logo_path, 7, TOTAL)
     add_table(s7, 0.65, 1.4, 12.0, 3.3,
-              ["Modelo", "Paradigma Algorítmico", "Hiperparâmetros Principais", "Força Principal"],
+              ["Modelo", "Paradigma Algorítmico", "Hiperparâmetros Principais", "Pergunta Didática"],
               [
-                  ["Isolation Forest (IF)", "Árvores de isolamento aleatórias", "n_estimators=200, contamination=0,05, seed=42", "Captura outliers globais nas caudas com alta eficiência"],
-                  ["Local Outlier Factor (LOF)", "Densidade local (k-vizinhos)", "n_neighbors=20, contamination=0,05", "Identifica desvios em relação à vizinhança local"],
-                  ["One-Class SVM (RBF)", "Fronteira não linear por kernel", "kernel='rbf', nu=0,05, gamma='scale'", "Modela envoltória suave da região normal"],
+                  ["Isolation Forest (IF)", "Árvores de isolamento aleatórias", "n_estimators=200, contamination=0,05, seed=42", "Quantos cortes separam uma observação?"],
+                  ["Local Outlier Factor (LOF)", "Densidade local (k-vizinhos)", "n_neighbors=20, contamination=0,05", "É menos densa que os vizinhos nos atributos?"],
+                  ["One-Class SVM (RBF)", "Fronteira não linear por kernel", "RBF; nu=0,05; gamma='scale'. Nu não é taxa exata de alertas.", "Fica fora da fronteira aprendida?"],
               ], font_size=13)
     add_bullets(s7, 0.7, 5.05, 11.9, 1.9, [
-        ("Critério de Consenso Parcial (≥2 de 3): ", "Reduz ruído individual de cada algoritmo, mantendo equilíbrio entre cobertura e precisão."),
-        ("Critério de Consenso Unânime (3 de 3): ", "Núcleo conservador de alta prioridade para auditoria técnica (sinalizado pelos 3 paradigmas simultaneamente)."),
-    ], font_size=15.5)
+        ("Consenso majoritário (≥2 de 3): ", "Dois ou três votos: regra de seleção, não validação."),
+        ("Critério de Consenso Unânime (3 de 3): ", "Três votos: subconjunto mais restritivo, sem prova de irregularidade."),
+    ], font_size=16)
 
     # ---------- SLIDE 8: MÉTRICAS DE AVALIAÇÃO ----------
     s8 = prs.slides.add_slide(blank)
@@ -354,12 +352,12 @@ def build_presentation() -> Path:
         ("Camada 2 — Dados Reais do TSE (não supervisionado):", ""),
         ("Similaridade de Jaccard: ", "Sobreposição discreta entre os conjuntos de outliers de cada par de modelos."),
         ("Correlação de Spearman (ρ): ", "Concordância monotônica entre os rankings contínuos de escores (com p-valor)."),
-        ("Análise de Sensibilidade: ", "Estabilidade dos consensos variando contaminação em 1%, 3% e 5%."),
+        ("Análise de Sensibilidade: ", "Efeito dos parâmetros de 1%, 3% e 5%; não comprova estabilidade."),
     ], font_size=15.5)
 
     # ---------- SLIDE 9: BENCHMARK SINTÉTICO - RESULTADOS ----------
     s9 = prs.slides.add_slide(blank)
-    add_header(s9, "4.1 Benchmark Sintético — Comparação Quantitativa", "LOF e Isolation Forest superam amplamente One-Class SVM (n = 200; 10 anômalas)", logo_path, 9, TOTAL)
+    add_header(s9, "4.1 Benchmark Sintético — Comparação Quantitativa", "Resultados deste cenário sintético e destas configurações — não superioridade geral", logo_path, 9, TOTAL)
     s9.shapes.add_picture(str(fig_dir / "fig1_benchmark_sintetico_modelos.png"), Inches(0.55), Inches(1.18), width=Inches(12.2))
 
     # ---------- SLIDE 10: BENCHMARK SINTÉTICO - MAPA ----------
@@ -367,10 +365,10 @@ def build_presentation() -> Path:
     add_header(s10, "4.1 Benchmark Sintético — Mapa Espacial de Detecção", "Visualização controlada em Niterói e São Gonçalo (9/10 anomalias capturadas pelo consenso)", logo_path, 10, TOTAL)
     s10.shapes.add_picture(str(fig_dir / "fig2_mapa_sintetico_deteccao.png"), Inches(0.65), Inches(1.15), height=Inches(5.75))
     add_bullets(s10, 9.55, 1.65, 3.4, 4.8, [
-        ("LOF perfeito: ", "F1 = 1,00; 0 FP e 0 FN."),
+        ("LOF neste cenário: ", "F1 = 1,00; 0 FP e 0 FN."),
         ("Isolation Forest: ", "F1 = 0,90; ROC-AUC = 0,9995 (1 FP, 1 FN)."),
-        ("One-Class SVM: ", "F1 = 0,38 (11 FP, 5 FN) devido à sensibilidade da fronteira RBF."),
-        ("Consenso ≥2/3: ", "Preserva F1 = 0,90 e neutraliza os alarmes falsos do OC-SVM."),
+        ("One-Class SVM: ", "F1 = 0,38 (11 FP, 5 FN). A causa não foi isolada experimentalmente."),
+        ("Consenso ≥2/3: ", "F1 = 0,90; 1 FP e 1 FN. Resultado restrito à simulação."),
     ], font_size=14)
 
     # ---------- SLIDE 11: DADOS REAIS - DESCRITIVA ----------
@@ -385,15 +383,15 @@ def build_presentation() -> Path:
               ], font_size=13)
     add_bullets(s11, 0.7, 4.1, 11.9, 2.7, [
         ("Maior concentração em São Gonçalo: ", "Mediana do candidato líder chega a 59,8% (HHI = 0,4773), frente a 52,0% em Niterói (HHI = 0,4400)."),
-        ("Aumento generalizado do HHI em 2026: ", "Ambos os municípios registram ΔHHI positivo (~+0,10 a +0,11) em relação a 2022, refletindo menor fragmentação eleitoral."),
-        ("Implicação metodológica: ", "Anomalias relevantes são seções que se destacam além da tendência municipal já elevada."),
+        ("Mudança observada do HHI: ", "HHI maior não prova sua causa; quantidade e distribuição de candidaturas influenciam o índice."),
+        ("Implicação metodológica: ", "O ajuste é global: não controla automaticamente diferenças entre municípios e zonas."),
     ], font_size=15.5)
 
     # ---------- SLIDE 12: EVOLUÇÃO HISTÓRICA DO HHI ----------
     s12 = prs.slides.add_slide(blank)
     add_header(s12, "4.2 Evolução Histórica da Concentração (2018–2026)", "O HHI mediano praticamente dobrou em 8 anos nas 2.982 seções pareadas", logo_path, 12, TOTAL)
-    s12.shapes.add_picture(str(fig_dir / "fig3_evolucao_historica_hhi.png"), Inches(0.6), Inches(1.15), height=Inches(5.75))
-    add_bullets(s12, 10.1, 1.75, 2.9, 4.7, [
+    s12.shapes.add_picture(str(fig_dir / "fig3_evolucao_historica_hhi.png"), Inches(0.55), Inches(1.25), width=Inches(8.85))
+    add_bullets(s12, 9.65, 1.75, 3.25, 4.7, [
         ("Niterói (n=1.135): ", "0,2298 (2018) → 0,3207 (2022) → 0,4411 (2026)."),
         ("São Gonçalo (n=1.847): ", "0,2228 (2018) → 0,3837 (2022) → 0,4785 (2026)."),
         ("Caudas superiores: ", "Outliers visíveis atingem HHI > 0,60 em 2026."),
@@ -412,18 +410,18 @@ def build_presentation() -> Path:
                   ["Consenso Unânime (3 de 3)", "51", "1,71%", "0,5174", "+0,0996", "66,23%"],
               ], font_size=13.5)
     add_bullets(s13, 0.7, 4.95, 11.9, 1.9, [
-        ("Especialização complementar: ", "Isolation Forest prioriza extremos de concentração (Share 69,1%), enquanto LOF e OC-SVM capturam também desvios de densidade local."),
-        ("Ganho de focalização: ", "O consenso unânime reduz 150 alertas por modelo para um núcleo enxuto de 51 seções prioritárias (1,71%)."),
-    ], font_size=15)
+        ("Mecanismos diferentes: ", "Isolamento (IF), densidade local (LOF) e fronteira de uma classe (SVM). Vizinhos não são geográficos."),
+        ("Lista mais restritiva: ", "51 seções no consenso unânime (1,71%). Consenso não mede correção dos alertas."),
+    ], font_size=15.5)
 
     # ---------- SLIDE 14: DISPERSÃO DE CONSENSO ----------
     s14 = prs.slides.add_slide(blank)
-    add_header(s14, "4.3 Mapa de Dispersão: HHI vs. Variação Histórica", "Seções em consenso unânime (3/3) ocupam as bordas extremas da distribuição", logo_path, 14, TOTAL)
+    add_header(s14, "4.3 Mapa de Dispersão: HHI vs. Variação Histórica", "Projeção de dois atributos: o modelo utiliza quatro; nem todo alerta aparece isolado", logo_path, 14, TOTAL)
     s14.shapes.add_picture(str(fig_dir / "fig4_dispersao_consenso_3modelos.png"), Inches(1.45), Inches(1.12), height=Inches(5.85))
 
     # ---------- SLIDE 15: CONCORDÂNCIA E SENSIBILIDADE ----------
     s15 = prs.slides.add_slide(blank)
-    add_header(s15, "4.3 Concordância entre Modelos e Sensibilidade", "Correlações de Spearman significativas (p < 0,001) e crescimento monotônico do consenso", logo_path, 15, TOTAL)
+    add_header(s15, "4.3 Concordância entre Modelos e Sensibilidade", "Concordância e sensibilidade não são prova de correção ou estabilidade", logo_path, 15, TOTAL)
     s15.shapes.add_picture(str(fig_dir / "fig5_concordancia_sensibilidade.png"), Inches(0.55), Inches(1.22), width=Inches(12.2))
 
     # ---------- SLIDE 16: MAPA GEOGRÁFICO POR ZONA ELEITORAL ----------
@@ -433,12 +431,12 @@ def build_presentation() -> Path:
 
     # ---------- SLIDE 17: MAPA DOS 272 LOCAIS DE VOTAÇÃO REAIS GEOCODIFICADOS ----------
     s17_geo = prs.slides.add_slide(blank)
-    add_header(s17_geo, "4.4 Mapa dos Locais de Votação Reais Geocodificados", "283/283 escolas geocodificadas por endereço oficial TSE (272 com série completa 2018–2026)", logo_path, 17, TOTAL)
+    add_header(s17_geo, "4.4 Mapa dos Locais de Votação Reais Geocodificados", "283 locais geocodificados; 272 com histórico — cobertura não garante exatidão", logo_path, 17, TOTAL)
     s17_geo.shapes.add_picture(str(fig_dir / "fig7_mapa_locais_reais_tse2026.png"), Inches(0.55), Inches(1.15), height=Inches(5.75))
     add_bullets(s17_geo, 9.55, 1.55, 3.45, 5.2, [
         ("35 locais (vermelho): ", "Pelo menos 1 seção em consenso unânime (3/3)."),
-        ("47 locais (laranja): ", "Pelo menos 1 seção em consenso parcial (2/3)."),
-        ("190 locais (azul): ", "Sem seções sinalizadas em consenso."),
+        ("47 locais (laranja): ", "Sem consenso unânime; pelo menos 1 seção com exatamente 2 votos."),
+        ("190 locais (azul): ", "Sem consenso majoritário; não significa regularidade certificada."),
         ("Mapa Interativo HTML: ", "Publicado no GitHub com camadas do Google Maps (Ruas/Satélite) e popup por escola."),
     ], font_size=13.5)
 
@@ -456,14 +454,14 @@ def build_presentation() -> Path:
     s18 = prs.slides.add_slide(blank)
     add_header(s18, "6. Conclusão, Repositório Público e Trabalhos Futuros", "Síntese dos achados, reprodutibilidade no GitHub e visualização interativa", logo_path, 19, TOTAL)
     add_bullets(s18, 0.75, 1.30, 11.8, 3.5, [
-        ("Comparação rigorosa de modelos: ", "No benchmark sintético, LOF (F1=1,00) e Isolation Forest (F1=0,90) superaram One-Class SVM (F1=0,38); nos dados reais, o consenso unânime isolou 51 seções prioritárias (1,71%)."),
-        ("Achado territorial relevante: ", "Forte heterogeneidade intraurbana em São Gonçalo — Zonas 132 (8,2%) e 133 (7,7%) contrastam com Zona 68 (0,8%), confirmado nos 272 locais geocodificados."),
-        ("Reprodutibilidade completa: ", "Pipeline modular em Python com testes automatizados (13/13 aprovados), relatório, slides e mapas HTML públicos."),
+        ("Aprendizado principal: ", "No cenário publicado: LOF F1=1,00; IF F1=0,90; SVM F1=0,38. Na base eleitoral: 51 alertas unânimes, sem gabarito."),
+        ("Interpretação territorial: ", "Diferenças descritivas dependem dos atributos e do ajuste global; mapas não validam os alertas."),
+        ("Execução e documentação: ", "Código e materiais públicos; suíte pytest conferida (13/13 aprovados) e metadados dos CSVs validados."),
     ], font_size=15.5)
     add_bullets(s18, 0.75, 4.75, 11.8, 2.2, [
         ("Repositório GitHub: ", "https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral"),
         ("Mapa Interativo (HTML): ", "mapa_interativo_locais_reais_tse2026.html (Google Maps + popups por escola, disponível no repositório)."),
-        ("Trabalhos futuros: ", "Integrar comparecimento/abstenção do TSE, aplicar Moran/LISA nos locais geocodificados e expandir para todo o RJ."),
+        ("Trabalhos futuros: ", "Múltiplas sementes, estabilidade por reamostragem, avaliação fora da amostra e controle territorial."),
     ], font_size=13.5)
 
     out_pptx = slides_dir / "Apresentacao_IA_Carlos_Augusto_Pereira.pptx"

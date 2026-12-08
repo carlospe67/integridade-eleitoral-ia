@@ -13,10 +13,10 @@
 
 | Entregável exigido pelo PDF | Arquivo(s) gerado(s) | Status |
 |---|---|---|
-| **Pré-Projeto (2–3 páginas)** | `relatorio/Pre_Projeto_IA_Carlos_Augusto_Pereira.docx` e `.pdf` (2 págs.) | ✅ Pronto |
-| **Relatório Final (DOCX + PDF)** | `relatorio/Relatorio_Final_IA_Carlos_Augusto_Pereira.docx` e `.pdf` (14 págs., resumo = 100 palavras, logo UFF, listas de figuras/tabelas, ABNT) | ✅ Pronto |
-| **Apresentação (PPTX + PDF)** | `slides/Apresentacao_IA_Carlos_Augusto_Pereira.pptx` e `.pdf` (18 slides, logos UFF + TEQ, calibrado para 22–25 min) | ✅ Pronto |
-| **Roteiro do Vídeo (20+ min)** | `video/roteiro_apresentacao_20min.md` (cronograma slide a slide) | ✅ Pronto |
+| **Pré-Projeto (2–3 páginas)** | `relatorio/Pre_Projeto_IA_Carlos_Augusto_Pereira.docx` e `.pdf` (2 págs., versão revisada) | ✅ Pronto |
+| **Relatório Final (DOCX + PDF)** | `relatorio/Relatorio_Final_IA_Carlos_Augusto_Pereira.docx` e `.pdf` (14 págs., resumo ≤100 palavras, versão revisada) | ✅ Pronto |
+| **Apresentação (PPTX + PDF)** | `slides/Apresentacao_IA_Carlos_Augusto_Pereira.pptx` e `.pdf` (19 slides, logos UFF + TEQ, versão revisada) | ✅ Pronto |
+| **Roteiro do Vídeo (20+ min)** | `video/roteiro_apresentacao_20min.md` (roteiro didático revisado slide a slide) | ✅ Pronto |
 | **Mapas Interativos HTML (opcional p/ vídeo)** | `outputs/final_3models/figures/mapa_interativo_zonas_tse2026.html` e `mapa_interativo_sintetico.html` | ✅ Pronto |
 | **Código + Testes Automatizados** | `src/` + `tests/` (`pytest`: 13/13 aprovados) | ✅ Pronto |
 | **Vídeo da Apresentação** | Gravar em `video/` narrando os 18 slides (20–25 min; não precisa webcam) | ⏳ Ação do aluno |

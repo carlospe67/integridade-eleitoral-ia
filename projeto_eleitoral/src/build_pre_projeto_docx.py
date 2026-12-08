@@ -101,7 +101,7 @@ def build_pre_projeto() -> Path:
     add_section(
         doc,
         "1. Definição do Problema",
-        "Desenvolver, validar e comparar modelos de aprendizado de máquina não supervisionado em Python para "
+        "Comparar o comportamento de modelos de aprendizado de máquina não supervisionado em Python para "
         "identificar padrões estatísticos atípicos — caracterizados por alta concentração de votos e saltos "
         "históricos abruptos — em resultados eleitorais agregados por seção para Governador (1º turno) nos "
         "municípios de Niterói e São Gonçalo (RJ), integrando os ciclos de 2018, 2022 e 2026.",
@@ -111,10 +111,9 @@ def build_pre_projeto() -> Path:
         doc,
         "2. Justificativa Técnica e Prática",
         "Somente no recorte Niterói–São Gonçalo, o 1º turno para Governador envolve 3.346 seções eleitorais e "
-        "mais de 740 mil votos válidos, inviabilizando auditorias manuais uniformes. A triagem automatizada e "
-        "reproduzível por detecção de anomalias permite priorizar inspeções técnicas em seções com maior "
-        "desvio multivariado, mantendo estrito rigor ético: anomalias estatísticas funcionam como indicadores "
-        "exploratórios, não como prova de ilícito.",
+        "mais de 740 mil votos válidos, inviabilizando auditorias manuais uniformes. O recorte permite estudar "
+        "algoritmos de aprendizagem de máquina, avaliação de modelos e visualização, em aderência temática à "
+        "ementa. Os escores são exploratórios: não validam auditorias nem comprovam ilícitos.",
     )
 
     add_section(
@@ -146,10 +145,10 @@ def build_pre_projeto() -> Path:
     rm.font.size = Pt(11.5)
     rm.font.color.rgb = NAVY
 
-    add_bullet(doc, "Isolation Forest (IF): ", "particionamento recursivo por 200 árvores aleatórias (contaminação = 5%), especializado em outliers globais.")
-    add_bullet(doc, "Local Outlier Factor (LOF): ", "densidade local com k = 20 vizinhos, capturando desvios em relação à vizinhança imediata.")
-    add_bullet(doc, "One-Class SVM (kernel RBF): ", "fronteira de decisão não linear (nu = 0,05, gamma = 'scale').")
-    add_bullet(doc, "Consenso entre modelos: ", "combinação por maioria (≥2 de 3) e consenso unânime (3 de 3) para priorização conservadora.")
+    add_bullet(doc, "Isolation Forest (IF): ", "particionamento recursivo por 200 árvores aleatórias (contaminação = 5%), isolando observações por cortes aleatórios.")
+    add_bullet(doc, "Local Outlier Factor (LOF): ", "densidade local com k = 20 vizinhos, comparando densidades no espaço de atributos, não vizinhança geográfica nem agrupamentos.")
+    add_bullet(doc, "One-Class SVM (kernel RBF): ", "fronteira de uma classe (nu = 0,05, gamma = 'scale'). Nu não equivale a contamination e não garante exatamente 5% de alertas.")
+    add_bullet(doc, "Consenso entre modelos: ", "combinação por maioria (≥2 de 3) e consenso unânime (3 de 3) como regra de seleção mais restritiva, sem garantia de maior precisão nos dados sem rótulos.")
 
     add_section(
         doc,
@@ -157,8 +156,8 @@ def build_pre_projeto() -> Path:
         "No benchmark sintético serão avaliadas Acurácia, Precisão, Recall, F1-Score, ROC-AUC, Erro Tipo I "
         "(falsos positivos) e Erro Tipo II (falsos negativos). Nos dados reais do TSE (sem rótulo verdadeiro), "
         "a comparação utilizará similaridade de Jaccard entre os conjuntos de outliers, correlação de postos "
-        "de Spearman entre escores, análise de sensibilidade (contaminação em 1%, 3% e 5%) e agregação "
-        "geográfica por Zona Eleitoral em Niterói e São Gonçalo.",
+        "de Spearman entre escores, análise de sensibilidade (configuração nominal em 1%, 3% e 5%, alterando "
+        "contamination em IF/LOF e nu na SVM) e agregação geográfica por Zona Eleitoral em Niterói e São Gonçalo.",
     )
 
     add_section(
@@ -169,7 +168,11 @@ def build_pre_projeto() -> Path:
         "por seção não fornecem taxa de comparecimento/abstenção (as posições geográficas dos 283 locais de "
         "votação são obtidas via geocodificação dos endereços oficiais do TSE); e os resultados têm caráter "
         "exclusivamente estatístico e exploratório. Todo o código-fonte e o mapa interativo HTML estão "
-        "disponíveis em https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral.",
+        "disponíveis em https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral. "
+        "A comparação é restrita ao cenário e às configurações escolhidas, sem superioridade geral. Concordância "
+        "não é acurácia; sensibilidade não demonstra estabilidade. O ajuste é global, sem controle automático das "
+        "diferenças territoriais. A mesma chave administrativa não garante o mesmo eleitorado. A procedência dos "
+        "CSVs deve ser verificada pelos metadados internos de ano, cargo e turno.",
     )
 
     out_docx = rel_dir / "Pre_Projeto_IA_Carlos_Augusto_Pereira.docx"
