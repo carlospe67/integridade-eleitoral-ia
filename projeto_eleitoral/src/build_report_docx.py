@@ -52,7 +52,7 @@ def add_page_number_footer(section) -> None:
     footer = section.footer
     p = footer.paragraphs[0]
     p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    run = p.add_run("UFF — Doutorado Profissional em Montagem Industrial | Carlos Augusto Pereira   |   Pág. ")
+    run = p.add_run("UFF - Doutorado Profissional em Montagem Industrial | Carlos Augusto Pereira   |   Pág. ")
     run.font.name = "Arial"
     run.font.size = Pt(8.5)
     run.font.color.rgb = MUTED
@@ -230,7 +230,7 @@ def build_report() -> Path:
         ("UNIVERSIDADE FEDERAL FLUMINENSE", 13, True, NAVY),
         ("ESCOLA DE ENGENHARIA", 11.5, True, DARK),
         ("DOUTORADO PROFISSIONAL EM MONTAGEM INDUSTRIAL", 11, True, DARK),
-        ("DISCIPLINA: INTELIGÊNCIA ARTIFICIAL — FUNDAMENTOS E APLICAÇÕES", 10.5, False, MUTED),
+        ("DISCIPLINA: INTELIGÊNCIA ARTIFICIAL - FUNDAMENTOS E APLICAÇÕES", 10.5, False, MUTED),
     ]:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -260,7 +260,7 @@ def build_report() -> Path:
     p_sub.paragraph_format.space_after = Pt(54)
     rs = p_sub.add_run(
         "Estudo Comparativo entre Isolation Forest, Local Outlier Factor e One-Class SVM "
-        "nos Municípios de Niterói e São Gonçalo (RJ) — Eleições para Governador (2018–2026)"
+        "nos Municípios de Niterói e São Gonçalo (RJ) - Eleições para Governador (2018–2026)"
     )
     rs.font.name = "Arial"
     rs.font.size = Pt(11.5)
@@ -317,25 +317,25 @@ def build_report() -> Path:
     # ==================== LISTAS DE FIGURAS E TABELAS ====================
     add_heading_1(doc, "LISTA DE FIGURAS")
     fig_list = [
-        "Figura 1 — Comparação de desempenho e erros Tipo I/II dos três modelos no benchmark sintético controlado.",
-        "Figura 2 — Mapa espacial do cenário sintético controlado (Niterói e São Gonçalo) e detecção por consenso.",
-        "Figura 3 — Evolução histórica da concentração de votos (HHI) em 2018, 2022 e 2026 por município.",
-        "Figura 4 — Dispersão HHI (2026) versus variação histórica (2026–2022) por nível de consenso dos três modelos.",
-        "Figura 5 — Concordância entre pares de modelos (Jaccard e Spearman) e análise de sensibilidade à contaminação.",
-        "Figura 6 — Mapa geográfico e ranking das 11 zonas eleitorais de Niterói e São Gonçalo (dados reais TSE 2026).",
-        "Figura 7 — Mapa dos 272 locais de votação reais geocodificados (endereços oficiais TSE 2026) por nível de consenso.",
+        "Figura 1 - Comparação de desempenho e erros Tipo I/II dos três modelos no benchmark sintético controlado.",
+        "Figura 2 - Mapa espacial do cenário sintético controlado (Niterói e São Gonçalo) e detecção por consenso.",
+        "Figura 3 - Evolução histórica da concentração de votos (HHI) em 2018, 2022 e 2026 por município.",
+        "Figura 4 - Dispersão HHI (2026) versus variação histórica (2026–2022) por nível de consenso dos três modelos.",
+        "Figura 5 - Concordância entre pares de modelos (Jaccard e Spearman) e análise de sensibilidade à contaminação.",
+        "Figura 6 - Mapa geográfico e ranking das 11 zonas eleitorais de Niterói e São Gonçalo (dados reais TSE 2026).",
+        "Figura 7 - Mapa dos 272 locais de votação reais geocodificados (endereços oficiais TSE 2026) por nível de consenso.",
     ]
     for item in fig_list:
         add_body(doc, item, first_line_indent=False)
 
     add_heading_1(doc, "LISTA DE TABELAS")
     tab_list = [
-        "Tabela 1 — Desempenho supervisionado dos modelos no benchmark sintético controlado (n = 200; 10 anômalas).",
-        "Tabela 2 — Estatísticas descritivas gerais das eleições de 2026 (1º turno, Governador) por município.",
-        "Tabela 3 — Evolução histórica do HHI mediano nas 2.982 seções pareadas em 2018, 2022 e 2026.",
-        "Tabela 4 — Resumo dos outliers sinalizados nos dados reais do TSE por modelo e critério de consenso.",
-        "Tabela 5 — Concordância entre pares de modelos (Jaccard e Spearman) e análise de sensibilidade.",
-        "Tabela 6 — Distribuição dos indicadores e outliers de consenso por Zona Eleitoral (TSE 2026).",
+        "Tabela 1 - Desempenho supervisionado dos modelos no benchmark sintético controlado (n = 200; 10 anômalas).",
+        "Tabela 2 - Estatísticas descritivas gerais das eleições de 2026 (1º turno, Governador) por município.",
+        "Tabela 3 - Evolução histórica do HHI mediano nas 2.982 seções pareadas em 2018, 2022 e 2026.",
+        "Tabela 4 - Resumo dos outliers sinalizados nos dados reais do TSE por modelo e critério de consenso.",
+        "Tabela 5 - Concordância entre pares de modelos (Jaccard e Spearman) e análise de sensibilidade.",
+        "Tabela 6 - Distribuição dos indicadores e outliers de consenso por Zona Eleitoral (TSE 2026).",
     ]
     for item in tab_list:
         add_body(doc, item, first_line_indent=False)
@@ -554,7 +554,7 @@ def build_report() -> Path:
         ])
     add_styled_table(
         doc,
-        "Tabela 1 — Desempenho supervisionado dos modelos no benchmark sintético controlado (n = 200; 10 anômalas).",
+        "Tabela 1 - Desempenho supervisionado dos modelos no benchmark sintético controlado (n = 200; 10 anômalas).",
         ["Modelo", "Acurácia", "Precisão", "Recall", "F1-Score", "ROC-AUC", "Erro Tipo I (FP)", "Erro Tipo II (FN)"],
         t1_rows,
         right_align_cols={1, 2, 3, 4, 5, 6, 7},
@@ -562,13 +562,13 @@ def build_report() -> Path:
     add_figure(
         doc,
         fig_dir / "fig1_benchmark_sintetico_modelos.png",
-        "Figura 1 — Comparação de métricas de classificação e erros Tipo I/II no benchmark sintético controlado.",
+        "Figura 1 - Comparação de métricas de classificação e erros Tipo I/II no benchmark sintético controlado.",
         width_inches=6.2,
     )
     add_figure(
         doc,
         fig_dir / "fig2_mapa_sintetico_deteccao.png",
-        "Figura 2 — Mapa espacial do cenário sintético controlado (Niterói e São Gonçalo) destacando os padrões injetados e a detecção por consenso.",
+        "Figura 2 - Mapa espacial do cenário sintético controlado (Niterói e São Gonçalo) destacando os padrões injetados e a detecção por consenso.",
         width_inches=5.8,
     )
     add_body(
@@ -596,19 +596,19 @@ def build_report() -> Path:
 
     add_styled_table(
         doc,
-        "Tabela 2 — Estatísticas descritivas gerais das eleições de 2026 (1º turno, Governador) por município.",
+        "Tabela 2 - Estatísticas descritivas gerais das eleições de 2026 (1º turno, Governador) por município.",
         ["Município", "Seções", "Votos Válidos", "Brancos", "Nulos", "Mediana Share", "Mediana HHI", "Mediana ΔHHI (26–22)"],
         [
             ["NITERÓI", "1.327", "299.485", "12.006", "18.868", "0,5200", "0,4400", "+0,1136"],
             ["SÃO GONÇALO", "2.019", "440.784", "23.210", "35.728", "0,5980", "0,4773", "+0,0975"],
-            ["TOTAL / CONJUNTO", "3.346", "740.269", "35.216", "54.596", "—", "—", "—"],
+            ["TOTAL / CONJUNTO", "3.346", "740.269", "35.216", "54.596", "-", "-", "-"],
         ],
         right_align_cols={1, 2, 3, 4, 5, 6, 7},
     )
 
     add_styled_table(
         doc,
-        "Tabela 3 — Evolução histórica do HHI mediano nas 2.982 seções pareadas em 2018, 2022 e 2026.",
+        "Tabela 3 - Evolução histórica do HHI mediano nas 2.982 seções pareadas em 2018, 2022 e 2026.",
         ["Município", "Seções Pareadas", "HHI Mediano 2018", "HHI Mediano 2022", "HHI Mediano 2026", "ΔHHI 2018–2022", "ΔHHI 2022–2026"],
         [
             ["NITERÓI", "1.135", "0,2298", "0,3207", "0,4411", "+0,0867", "+0,1134"],
@@ -620,7 +620,7 @@ def build_report() -> Path:
     add_figure(
         doc,
         fig_dir / "fig3_evolucao_historica_hhi.png",
-        "Figura 3 — Evolução histórica do Índice Herfindahl-Hirschman (HHI) nas 2.982 seções pareadas de Niterói e São Gonçalo (2018–2026).",
+        "Figura 3 - Evolução histórica do Índice Herfindahl-Hirschman (HHI) nas 2.982 seções pareadas de Niterói e São Gonçalo (2018–2026).",
         width_inches=5.9,
     )
 
@@ -648,7 +648,7 @@ def build_report() -> Path:
         ])
     add_styled_table(
         doc,
-        "Tabela 4 — Resumo dos outliers sinalizados nos dados reais do TSE (n = 2.982 seções pareadas, contaminação = 5%).",
+        "Tabela 4 - Resumo dos outliers sinalizados nos dados reais do TSE (n = 2.982 seções pareadas, contaminação = 5%).",
         ["Modelo / Critério", "Outliers", "% da Base", "HHI Mediano", "ΔHHI Mediano", "Share Mediano"],
         t4_rows,
         right_align_cols={1, 2, 3, 4, 5},
@@ -666,7 +666,7 @@ def build_report() -> Path:
         ])
     add_styled_table(
         doc,
-        "Tabela 5 — Concordância entre pares de modelos nos dados reais do TSE (Jaccard nos outliers e Spearman nos escores).",
+        "Tabela 5 - Concordância entre pares de modelos nos dados reais do TSE (Jaccard nos outliers e Spearman nos escores).",
         ["Par de Modelos", "Interseção", "União", "Jaccard", "Spearman (ρ)", "p-valor"],
         t5_rows,
         right_align_cols={1, 2, 3, 4, 5},
@@ -686,13 +686,13 @@ def build_report() -> Path:
     add_figure(
         doc,
         fig_dir / "fig4_dispersao_consenso_3modelos.png",
-        "Figura 4 — Dispersão HHI (2026) versus variação histórica (2026–2022) nos dados reais do TSE, classificada pelo consenso dos três modelos.",
+        "Figura 4 - Dispersão HHI (2026) versus variação histórica (2026–2022) nos dados reais do TSE, classificada pelo consenso dos três modelos.",
         width_inches=6.0,
     )
     add_figure(
         doc,
         fig_dir / "fig5_concordancia_sensibilidade.png",
-        "Figura 5 — Concordância entre pares de modelos (A) e análise de sensibilidade à taxa de contaminação de 1%, 3% e 5% (B).",
+        "Figura 5 - Concordância entre pares de modelos (A) e análise de sensibilidade à taxa de contaminação de 1%, 3% e 5% (B).",
         width_inches=6.2,
     )
 
@@ -700,7 +700,7 @@ def build_report() -> Path:
     add_body(
         doc,
         "A análise territorial foi conduzida em duas escalas complementares: (i) agregação pelas 11 zonas "
-        "eleitorais do recorte (4 em Niterói e 7 em São Gonçalo — Tabela 6 e Figura 6); e (ii) geocodificação "
+        "eleitorais do recorte (4 em Niterói e 7 em São Gonçalo - Tabela 6 e Figura 6); e (ii) geocodificação "
         "dos 283 locais de votação oficiais presentes no arquivo do TSE de 2026 (colunas NM_LOCAL_VOTACAO e "
         "DS_LOCAL_VOTACAO_ENDERECO) via ArcGIS World Geocoder, alcançando 100% de cobertura (283/283), dos "
         "quais 272 possuem seções pareadas nos três pleitos (Figura 7)."
@@ -719,7 +719,7 @@ def build_report() -> Path:
         ])
     add_styled_table(
         doc,
-        "Tabela 6 — Distribuição dos indicadores e outliers de consenso por Zona Eleitoral (ordenado por % consenso ≥2/3).",
+        "Tabela 6 - Distribuição dos indicadores e outliers de consenso por Zona Eleitoral (ordenado por % consenso ≥2/3).",
         ["Município", "Zona", "Seções", "HHI Mediano", "ΔHHI Mediano", "Consenso ≥2/3", "Unânime (3/3)"],
         t6_rows,
         right_align_cols={2, 3, 4, 5, 6},
@@ -728,13 +728,13 @@ def build_report() -> Path:
     add_figure(
         doc,
         fig_dir / "fig6_mapa_zonas_niteroi_sg.png",
-        "Figura 6 — Mapa geográfico (centróides de referência das zonas eleitorais) e ranking da taxa de outliers de consenso em Niterói e São Gonçalo (TSE 2026).",
+        "Figura 6 - Mapa geográfico (centróides de referência das zonas eleitorais) e ranking da taxa de outliers de consenso em Niterói e São Gonçalo (TSE 2026).",
         width_inches=6.3,
     )
     add_figure(
         doc,
         fig_dir / "fig7_mapa_locais_reais_tse2026.png",
-        "Figura 7 — Distribuição espacial dos 272 locais de votação reais geocodificados (endereços oficiais TSE 2026), destacando 35 locais com consenso unânime (3/3) e 47 com consenso de exatamente dois modelos (2/3).",
+        "Figura 7 - Distribuição espacial dos 272 locais de votação reais geocodificados (endereços oficiais TSE 2026), destacando 35 locais com consenso unânime (3/3) e 47 com consenso de exatamente dois modelos (2/3).",
         width_inches=6.0,
     )
     add_body(
@@ -794,9 +794,9 @@ def build_report() -> Path:
     # ==================== 6. REFERÊNCIAS BIBLIOGRÁFICAS (ABNT) ====================
     add_heading_1(doc, "6. REFERÊNCIAS BIBLIOGRÁFICAS")
     refs = [
-        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2018 — Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2018. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2018. Acesso em: 7 dez. 2026.",
-        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2022 — Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2022. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2022. Acesso em: 7 dez. 2026.",
-        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2026 — Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2026. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2026. Acesso em: 7 dez. 2026.",
+        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2018 - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2018. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2018. Acesso em: 7 dez. 2026.",
+        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2022 - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2022. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2022. Acesso em: 7 dez. 2026.",
+        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2026 - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2026. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2026. Acesso em: 7 dez. 2026.",
         "BREUNIG, M. M.; KRIEGEL, H.-P.; NG, R. T.; SANDER, J. LOF: Identifying Density-Based Local Outliers. In: ACM SIGMOD INTERNATIONAL CONFERENCE ON MANAGEMENT OF DATA, 2000, Dallas. Proceedings [...]. New York: ACM, 2000. p. 93–104.",
         "HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. The Elements of Statistical Learning: Data Mining, Inference, and Prediction. 2. ed. New York: Springer, 2009.",
         "HIRSCHMAN, A. O. The Paternity of an Index. The American Economic Review, v. 54, n. 5, p. 761–762, 1964.",

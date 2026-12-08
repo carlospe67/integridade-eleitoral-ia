@@ -72,10 +72,10 @@ def build_pre_projeto() -> Path:
         "UNIVERSIDADE FEDERAL FLUMINENSE",
         "ESCOLA DE ENGENHARIA",
         "DOUTORADO PROFISSIONAL EM MONTAGEM INDUSTRIAL",
-        "DISCIPLINA: INTELIGÊNCIA ARTIFICIAL — FUNDAMENTOS E APLICAÇÕES",
+        "DISCIPLINA: INTELIGÊNCIA ARTIFICIAL - FUNDAMENTOS E APLICAÇÕES",
         "NOME DO ALUNO: CARLOS AUGUSTO PEREIRA",
         "PROFESSOR: JOÃO FELIPE MITRE",
-        "PRÉ-PROJETO DA DISCIPLINA — DEZEMBRO DE 2026",
+        "PRÉ-PROJETO DA DISCIPLINA - DEZEMBRO DE 2026",
         "REPOSITÓRIO GITHUB: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral",
     ]:
         p = doc.add_paragraph()
@@ -91,7 +91,7 @@ def build_pre_projeto() -> Path:
     p_t.paragraph_format.space_before = Pt(12)
     p_t.paragraph_format.space_after = Pt(8)
     rt = p_t.add_run(
-        "Detecção Não Supervisionada de Anomalias Estatísticas em Resultados Eleitorais Agregados por Seção (Niterói e São Gonçalo — RJ)"
+        "Detecção Não Supervisionada de Anomalias Estatísticas em Resultados Eleitorais Agregados por Seção (Niterói e São Gonçalo - RJ)"
     )
     rt.bold = True
     rt.font.name = "Arial"
@@ -102,8 +102,8 @@ def build_pre_projeto() -> Path:
         doc,
         "1. Definição do Problema",
         "Comparar o comportamento de modelos de aprendizado de máquina não supervisionado em Python para "
-        "identificar padrões estatísticos atípicos — caracterizados por alta concentração de votos e saltos "
-        "históricos abruptos — em resultados eleitorais agregados por seção para Governador (1º turno) nos "
+        "identificar padrões estatísticos atípicos - caracterizados por alta concentração de votos e saltos "
+        "históricos abruptos - em resultados eleitorais agregados por seção para Governador (1º turno) nos "
         "municípios de Niterói e São Gonçalo (RJ), integrando os ciclos de 2018, 2022 e 2026.",
     )
 

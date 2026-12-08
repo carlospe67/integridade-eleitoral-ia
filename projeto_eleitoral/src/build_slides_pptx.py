@@ -65,7 +65,7 @@ def add_header(slide, title: str, subtitle: str | None, logo_path: Path, slide_n
     fb = slide.shapes.add_textbox(Inches(0.55), Inches(7.10), Inches(12.2), Inches(0.30))
     fp = fb.text_frame.paragraphs[0]
     fr = fp.add_run()
-    fr.text = f"UFF / TEQ — Inteligência Artificial | Carlos Augusto Pereira   •   Slide {slide_num} / {total}"
+    fr.text = f"UFF / TEQ - Inteligência Artificial | Carlos Augusto Pereira   •   Slide {slide_num} / {total}"
     fr.font.name = "Arial"
     fr.font.size = Pt(9.5)
     fr.font.color.rgb = MUTED
@@ -218,7 +218,7 @@ def build_presentation() -> Path:
     p_inst = inst.text_frame.paragraphs[0]
     p_inst.alignment = PP_ALIGN.CENTER
     r_inst = p_inst.add_run()
-    r_inst.text = "UNIVERSIDADE FEDERAL FLUMINENSE — ESCOLA DE ENGENHARIA\nDoutorado Profissional em Montagem Industrial\nDisciplina: Inteligência Artificial — Fundamentos e Aplicações"
+    r_inst.text = "UNIVERSIDADE FEDERAL FLUMINENSE - ESCOLA DE ENGENHARIA\nDoutorado Profissional em Montagem Industrial\nDisciplina: Inteligência Artificial - Fundamentos e Aplicações"
     r_inst.font.name = "Arial"
     r_inst.font.size = Pt(13)
     r_inst.font.bold = True
@@ -244,7 +244,7 @@ def build_presentation() -> Path:
     ps = tf_t.add_paragraph()
     ps.space_before = Pt(16)
     rs = ps.add_run()
-    rs.text = "Comparação entre Isolation Forest, Local Outlier Factor (LOF) e One-Class SVM\nNiterói e São Gonçalo (RJ) — Eleições para Governador (2018, 2022 e 2026)"
+    rs.text = "Comparação entre Isolation Forest, Local Outlier Factor (LOF) e One-Class SVM\nNiterói e São Gonçalo (RJ) - Eleições para Governador (2018, 2022 e 2026)"
     rs.font.name = "Arial"
     rs.font.size = Pt(17)
     rs.font.color.rgb = RGBColor(0xD8, 0xE6, 0xF3)
@@ -252,7 +252,7 @@ def build_presentation() -> Path:
     meta = s1.shapes.add_textbox(Inches(0.85), Inches(5.35), Inches(11.6), Inches(1.5))
     pm = meta.text_frame.paragraphs[0]
     rm = pm.add_run()
-    rm.text = "Aluno: Carlos Augusto Pereira (Projeto Individual — Doutorado Profissional)\nProfessor: Prof. Dr. João Felipe Mitre\nGitHub: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral\nNiterói, RJ — Dezembro de 2026"
+    rm.text = "Aluno: Carlos Augusto Pereira (Projeto Individual - Doutorado Profissional)\nProfessor: Prof. Dr. João Felipe Mitre\nGitHub: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral\nNiterói, RJ - Dezembro de 2026"
     rm.font.name = "Arial"
     rm.font.size = Pt(15.5)
     rm.font.color.rgb = WHITE
@@ -272,12 +272,12 @@ def build_presentation() -> Path:
     s3 = prs.slides.add_slide(blank)
     add_header(s3, "1. Introdução e Contextualização", "Por que aplicar detecção de anomalias em dados eleitorais públicos?", logo_path, 3, TOTAL)
     add_kpi_card(s3, 0.7, 1.4, 3.7, 1.45, "3.346", "Seções eleitorais em 2026\n(Niterói + São Gonçalo)", NAVY)
-    add_kpi_card(s3, 4.8, 1.4, 3.7, 1.45, "740.269", "Votos válidos processados\n(1º turno — Governador)", TEAL)
+    add_kpi_card(s3, 4.8, 1.4, 3.7, 1.45, "740.269", "Votos válidos processados\n(1º turno - Governador)", TEAL)
     add_kpi_card(s3, 8.9, 1.4, 3.7, 1.45, "3 Ciclos", "Série histórica integrada\n(2018, 2022 e 2026)", ACCENT)
     add_bullets(s3, 0.7, 3.25, 11.9, 3.6, [
         ("Escala operacional: ", "A inspeção manual uniforme de milhares de seções é inviável; modelos estatísticos permitem priorizar auditorias técnicas com critério reproduzível."),
         ("Transparência e reprodutibilidade: ", "O Portal de Dados Abertos do TSE permite auditoria independente utilizando apenas código aberto e dados públicos."),
-        ("Premissa ética fundamental: ", "Anomalia estatística NÃO é prova de crime, coação ou compra de votos — trata-se de sinal exploratório para revisão humana especializada."),
+        ("Premissa ética fundamental: ", "Anomalia estatística NÃO é prova de crime, coação ou compra de votos - trata-se de sinal exploratório para revisão humana especializada."),
     ], font_size=16)
 
     # ---------- SLIDE 4: PROBLEMA E JUSTIFICATIVA ----------
@@ -285,9 +285,9 @@ def build_presentation() -> Path:
     add_header(s4, "2. Problema Estudado e Desafios Técnicos", "Formulação como problema de aprendizado não supervisionado multivariado", logo_path, 4, TOTAL)
     add_bullets(s4, 0.75, 1.45, 11.8, 5.2, [
         ("Objetivo acadêmico: ", "Comparar três detectores de anomalias: mecanismos, parâmetros, resultados e limites em dados públicos."),
-        ("Desafio 1 — Ausência de ground truth real: ", "Simulação: gabarito conhecido. Dados eleitorais: descrição e concordância, sem medir acurácia eleitoral."),
-        ("Desafio 2 — Contexto histórico: ", "Indicadores históricos descrevem mudanças; não isolam causas nem controlam diferenças regionais."),
-        ("Desafio 3 — Viés algorítmico individual: ", "O consenso restringe a lista de alertas; não garante menor erro em dados sem gabarito."),
+        ("Desafio 1 - Ausência de ground truth real: ", "Simulação: gabarito conhecido. Dados eleitorais: descrição e concordância, sem medir acurácia eleitoral."),
+        ("Desafio 2 - Contexto histórico: ", "Indicadores históricos descrevem mudanças; não isolam causas nem controlam diferenças regionais."),
+        ("Desafio 3 - Viés algorítmico individual: ", "O consenso restringe a lista de alertas; não garante menor erro em dados sem gabarito."),
     ], font_size=17)
 
     # ---------- SLIDE 5: ORIGEM DOS DADOS ----------
@@ -343,13 +343,13 @@ def build_presentation() -> Path:
     s8 = prs.slides.add_slide(blank)
     add_header(s8, "3.4 Estratégia de Avaliação e Métricas", "Avaliação em duas camadas: benchmark supervisionado + consistência empírica", logo_path, 8, TOTAL)
     add_bullets(s8, 0.7, 1.4, 5.7, 5.2, [
-        ("Camada 1 — Benchmark Sintético (com ground truth):", ""),
+        ("Camada 1 - Benchmark Sintético (com ground truth):", ""),
         ("Acurácia, Precisão e Recall: ", "Medem acerto global, pureza dos alertas e cobertura das anomalias injetadas."),
         ("F1-Score e ROC-AUC: ", "Equilíbrio entre precisão/recall e qualidade global do ranking de escores."),
         ("Erro Tipo I (FP) e Erro Tipo II (FN): ", "Quantificam diretamente alarmes falsos vs. anomalias não detectadas."),
     ], font_size=15.5)
     add_bullets(s8, 6.75, 1.4, 5.9, 5.2, [
-        ("Camada 2 — Dados Reais do TSE (não supervisionado):", ""),
+        ("Camada 2 - Dados Reais do TSE (não supervisionado):", ""),
         ("Similaridade de Jaccard: ", "Sobreposição discreta entre os conjuntos de outliers de cada par de modelos."),
         ("Correlação de Spearman (ρ): ", "Concordância monotônica entre os rankings contínuos de escores (com p-valor)."),
         ("Análise de Sensibilidade: ", "Efeito dos parâmetros de 1%, 3% e 5%; não comprova estabilidade."),
@@ -357,12 +357,12 @@ def build_presentation() -> Path:
 
     # ---------- SLIDE 9: BENCHMARK SINTÉTICO - RESULTADOS ----------
     s9 = prs.slides.add_slide(blank)
-    add_header(s9, "4.1 Benchmark Sintético — Comparação Quantitativa", "Resultados deste cenário sintético e destas configurações — não superioridade geral", logo_path, 9, TOTAL)
+    add_header(s9, "4.1 Benchmark Sintético - Comparação Quantitativa", "Resultados deste cenário sintético e destas configurações - não superioridade geral", logo_path, 9, TOTAL)
     s9.shapes.add_picture(str(fig_dir / "fig1_benchmark_sintetico_modelos.png"), Inches(0.55), Inches(1.18), width=Inches(12.2))
 
     # ---------- SLIDE 10: BENCHMARK SINTÉTICO - MAPA ----------
     s10 = prs.slides.add_slide(blank)
-    add_header(s10, "4.1 Benchmark Sintético — Mapa Espacial de Detecção", "Visualização controlada em Niterói e São Gonçalo (9/10 anomalias capturadas pelo consenso)", logo_path, 10, TOTAL)
+    add_header(s10, "4.1 Benchmark Sintético - Mapa Espacial de Detecção", "Visualização controlada em Niterói e São Gonçalo (9/10 anomalias capturadas pelo consenso)", logo_path, 10, TOTAL)
     s10.shapes.add_picture(str(fig_dir / "fig2_mapa_sintetico_deteccao.png"), Inches(0.65), Inches(1.15), height=Inches(5.75))
     add_bullets(s10, 9.55, 1.65, 3.4, 4.8, [
         ("LOF neste cenário: ", "F1 = 1,00; 0 FP e 0 FN."),
@@ -373,13 +373,13 @@ def build_presentation() -> Path:
 
     # ---------- SLIDE 11: DADOS REAIS - DESCRITIVA ----------
     s11 = prs.slides.add_slide(blank)
-    add_header(s11, "4.2 Dados Reais TSE (2026) — Panorama por Município", "1º turno para Governador em Niterói e São Gonçalo (3.346 seções)", logo_path, 11, TOTAL)
+    add_header(s11, "4.2 Dados Reais TSE (2026) - Panorama por Município", "1º turno para Governador em Niterói e São Gonçalo (3.346 seções)", logo_path, 11, TOTAL)
     add_table(s11, 0.65, 1.4, 12.0, 2.2,
               ["Município", "Seções", "Votos Válidos", "Brancos", "Nulos", "Share Mediano", "HHI Mediano", "ΔHHI (26–22)"],
               [
                   ["NITERÓI", "1.327", "299.485", "12.006", "18.868", "0,5200", "0,4400", "+0,1136"],
                   ["SÃO GONÇALO", "2.019", "440.784", "23.210", "35.728", "0,5980", "0,4773", "+0,0975"],
-                  ["TOTAL", "3.346", "740.269", "35.216", "54.596", "—", "—", "—"],
+                  ["TOTAL", "3.346", "740.269", "35.216", "54.596", "-", "-", "-"],
               ], font_size=13)
     add_bullets(s11, 0.7, 4.1, 11.9, 2.7, [
         ("Maior concentração em São Gonçalo: ", "Mediana do candidato líder chega a 59,8% (HHI = 0,4773), frente a 52,0% em Niterói (HHI = 0,4400)."),
@@ -431,7 +431,7 @@ def build_presentation() -> Path:
 
     # ---------- SLIDE 17: MAPA DOS 272 LOCAIS DE VOTAÇÃO REAIS GEOCODIFICADOS ----------
     s17_geo = prs.slides.add_slide(blank)
-    add_header(s17_geo, "4.4 Mapa dos Locais de Votação Reais Geocodificados", "283 locais geocodificados; 272 com histórico — cobertura não garante exatidão", logo_path, 17, TOTAL)
+    add_header(s17_geo, "4.4 Mapa dos Locais de Votação Reais Geocodificados", "283 locais geocodificados; 272 com histórico - cobertura não garante exatidão", logo_path, 17, TOTAL)
     s17_geo.shapes.add_picture(str(fig_dir / "fig7_mapa_locais_reais_tse2026.png"), Inches(0.55), Inches(1.15), height=Inches(5.75))
     add_bullets(s17_geo, 9.55, 1.55, 3.45, 5.2, [
         ("35 locais (vermelho): ", "Pelo menos 1 seção em consenso unânime (3/3)."),
@@ -447,7 +447,7 @@ def build_presentation() -> Path:
         ("Pareamento histórico (89,1%): ", "Rezoneamentos e criação/extinção de seções deixam 364 seções fora da série de 3 pleitos (sem imputação artificial)."),
         ("Oferta de candidaturas: ", "Mudanças no número de candidatos competitivos entre 2018, 2022 e 2026 afetam diretamente o nível basal do HHI."),
         ("Dados complementares: ", "Os CSVs de votação por seção do TSE não trazem taxa de comparecimento/abstenção; a geocodificação dos 283 locais depende da padronização dos endereços oficiais."),
-        ("Limite ético inegociável: ", "Outliers estatísticos são descritivos e exploratórios — nunca devem ser apresentados como acusação, prova de crime ou estigma territorial."),
+        ("Limite ético inegociável: ", "Outliers estatísticos são descritivos e exploratórios - nunca devem ser apresentados como acusação, prova de crime ou estigma territorial."),
     ], font_size=16)
 
     # ---------- SLIDE 19: CONCLUSÃO E REPOSITÓRIO ----------
