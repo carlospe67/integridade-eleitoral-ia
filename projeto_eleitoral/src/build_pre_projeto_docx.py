@@ -139,6 +139,7 @@ def build_pre_projeto() -> Path:
     p_m = doc.add_paragraph()
     p_m.paragraph_format.space_before = Pt(10)
     p_m.paragraph_format.space_after = Pt(3)
+    p_m.paragraph_format.keep_with_next = True
     rm = p_m.add_run("5. Modelos Avaliados e Critério de Consenso")
     rm.bold = True
     rm.font.name = "Arial"

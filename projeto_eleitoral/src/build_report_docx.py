@@ -334,7 +334,7 @@ def build_report() -> Path:
         "Tabela 2 - Estatísticas descritivas gerais das eleições de 2026 (1º turno, Governador) por município.",
         "Tabela 3 - Evolução histórica do HHI mediano nas 2.982 seções pareadas em 2018, 2022 e 2026.",
         "Tabela 4 - Resumo dos outliers sinalizados nos dados reais do TSE por modelo e critério de consenso.",
-        "Tabela 5 - Concordância entre pares de modelos (Jaccard e Spearman) e análise de sensibilidade.",
+        "Tabela 5 - Concordância entre pares de modelos nos dados reais do TSE (Jaccard e Spearman).",
         "Tabela 6 - Distribuição dos indicadores e outliers de consenso por Zona Eleitoral (TSE 2026).",
     ]
     for item in tab_list:
@@ -423,8 +423,8 @@ def build_report() -> Path:
         "Bases Oficiais do TSE (dados reais): ",
         "Arquivos públicos de votação por seção do Estado do Rio de Janeiro para 2018, 2022 e 2026 "
         "(votacao_secao_2018_RJ.csv, votacao_secao_2022_RJ.csv e votacao_secao_2026_RJ.csv), obtidos do "
-        "Portal de Dados Abertos do TSE. Os arquivos foram filtrados para UF = RJ, 1º turno, cargo = Governador "
-        "e municípios de Niterói (código TSE 58653) e São Gonçalo.",
+        "Portal de Dados Abertos do TSE (BRASIL, 2018, 2022, 2026). Os arquivos foram filtrados para UF = RJ, "
+        "1º turno, cargo = Governador e municípios de Niterói (código TSE 58653) e São Gonçalo.",
     )
     add_bullet(
         doc,
@@ -453,10 +453,10 @@ def build_report() -> Path:
     add_bullet(
         doc,
         "Índice de Concentração HHI (concentration_index): ",
-        "soma dos quadrados das proporções de votos válidos de todas as candidaturas na seção (HHI = Σ p_k²), "
-        "variando de 1/K (dispersão máxima) a 1,0 (concentração total). Exemplo didático: duas candidaturas "
-        "com 50% dos votos cada resultam em HHI = 0,50; uma candidatura com 100% resulta em HHI = 1. Esses "
-        "exemplos são ilustrativos, não resultados do TSE.",
+        "soma dos quadrados das proporções de votos válidos de todas as candidaturas na seção (HHI = Σ p_k², "
+        "conforme HIRSCHMAN, 1964), variando de 1/K (dispersão máxima) a 1,0 (concentração total). Exemplo "
+        "didático: duas candidaturas com 50% dos votos cada resultam em HHI = 0,50; uma candidatura com 100% "
+        "resulta em HHI = 1. Esses exemplos são ilustrativos, não resultados do TSE.",
     )
     add_bullet(doc, "Variação histórica recente (delta_historico): ", "diferença HHI_2026 − HHI_2022 para a mesma chave município/zona/seção.")
     add_bullet(doc, "Variação histórica prévia (delta_historico_previo): ", "diferença HHI_2022 − HHI_2018, capturando a trajetória anterior da seção.")
@@ -473,37 +473,38 @@ def build_report() -> Path:
     add_body(
         doc,
         "Aderência à ementa: O trabalho aplica Aprendizagem de Máquina, Introdução e Avaliação de Modelos e "
-        "Técnicas de Visualização e Apresentação. A detecção de anomalias é o recorte escolhido dentro desses "
-        "conteúdos; não se afirma que os três algoritmos tenham sido nominalmente ensinados em aula. Foram "
-        "comparados mecanismos de isolamento, densidade local e fronteira de uma classe. As configurações "
-        "publicadas são referências experimentais, sem otimização de hiperparâmetros. Isolation Forest e LOF "
-        "utilizam contamination = 0,05; a One-Class SVM utiliza nu = 0,05, que não equivale a contamination "
-        "nem garante a mesma proporção de alertas."
+        "Técnicas de Visualização e Apresentação (HASTIE; TIBSHIRANI; FRIEDMAN, 2009; JAMES et al., 2021). "
+        "A detecção de anomalias é o recorte escolhido dentro desses conteúdos; não se afirma que os três "
+        "algoritmos tenham sido nominalmente ensinados em aula. Todos os detectores foram executados na "
+        "biblioteca scikit-learn (PEDREGOSA et al., 2011), comparando mecanismos de isolamento, densidade "
+        "local e fronteira de uma classe. As configurações publicadas são referências experimentais, sem "
+        "otimização de hiperparâmetros. Isolation Forest e LOF utilizam contamination = 0,05; a One-Class "
+        "SVM utiliza nu = 0,05, que não equivale a contamination nem garante a mesma proporção de alertas."
     )
     add_bullet(
         doc,
         "1. Isolation Forest (IF): ",
-        "Com 200 árvores aleatórias e random_state = 42, particiona o espaço de atributos por cortes aleatórios. "
-        "Pergunta didática: quantos cortes são necessários para separar uma observação? Observações isoladas "
-        "com menor comprimento médio de caminho recebem maior atipicidade. Não depende de coordenadas "
-        "geográficas nesta implementação.",
+        "Proposto por Liu, Ting e Zhou (2008), usa 200 árvores aleatórias e random_state = 42 para particionar "
+        "o espaço de atributos por cortes aleatórios. Pergunta didática: quantos cortes são necessários para "
+        "separar uma observação? Observações isoladas com menor comprimento médio de caminho recebem maior "
+        "atipicidade. Não depende de coordenadas geográficas nesta implementação.",
     )
     add_bullet(
         doc,
         "2. Local Outlier Factor (LOF): ",
-        "Com n_neighbors = 20, compara a densidade de alcançabilidade de cada observação com a de seus vizinhos "
-        "no espaço dos indicadores padronizados. Pergunta didática: esta observação está em uma região menos "
-        "densa que seus vizinhos? Vizinhança significa proximidade nos atributos, não no mapa. LOF é detector "
-        "de anomalias, não algoritmo de agrupamento.",
+        "Proposto por Breunig et al. (2000), com n_neighbors = 20, compara a densidade de alcançabilidade de "
+        "cada observação com a de seus vizinhos no espaço dos indicadores padronizados. Pergunta didática: "
+        "esta observação está em uma região menos densa que seus vizinhos? Vizinhança significa proximidade "
+        "nos atributos, não no mapa. LOF é detector de anomalias, não algoritmo de agrupamento.",
     )
     add_bullet(
         doc,
         "3. One-Class SVM (OC-SVM): ",
-        "Com kernel RBF, nu = 0,05 e gamma = 'scale', estima uma fronteira para caracterizar a distribuição dos "
-        "dados de ajuste. Pergunta didática: esta observação está fora da fronteira aprendida? Não emprega a "
-        "comparação explícita de densidades locais do LOF. Nu controla o ajuste: sob as condições teóricas do "
-        "método, relaciona-se a limites para erros de treinamento e vetores de suporte, não a uma taxa exata "
-        "de alertas.",
+        "Formulado por Schölkopf et al. (2001), com kernel RBF, nu = 0,05 e gamma = 'scale', estima uma "
+        "fronteira para caracterizar a distribuição dos dados de ajuste. Pergunta didática: esta observação "
+        "está fora da fronteira aprendida? Não emprega a comparação explícita de densidades locais do LOF. Nu "
+        "controla o ajuste: sob as condições teóricas do método, relaciona-se a limites para erros de "
+        "treinamento e vetores de suporte, não a uma taxa exata de alertas.",
     )
     add_body(
         doc,
@@ -542,19 +543,20 @@ def build_report() -> Path:
 
     t1_rows = []
     for _, r in synth_metrics.iterrows():
+        is_cons = "Consenso" in str(r["model"])
         t1_rows.append([
             str(r["model"]),
             f"{r['accuracy']:.2f}",
             f"{r['precision']:.4f}",
             f"{r['recall']:.2f}",
             f"{r['f1_score']:.4f}",
-            f"{r['roc_auc']:.4f}",
+            "-" if is_cons else f"{r['roc_auc']:.4f}",
             f"{int(r['type1_error_fp'])}",
             f"{int(r['type2_error_fn'])}",
         ])
     add_styled_table(
         doc,
-        "Tabela 1 - Desempenho supervisionado dos modelos no benchmark sintético controlado (n = 200; 10 anômalas).",
+        "Tabela 1 - Desempenho supervisionado dos modelos na simulação controlada (n = 200; 10 alterações). Nota: o ROC-AUC não é reportado para o Consenso por se basear em contagem discreta de votos pós-limiar, não em escore contínuo.",
         ["Modelo", "Acurácia", "Precisão", "Recall", "F1-Score", "ROC-AUC", "Erro Tipo I (FP)", "Erro Tipo II (FN)"],
         t1_rows,
         right_align_cols={1, 2, 3, 4, 5, 6, 7},
@@ -758,14 +760,17 @@ def build_report() -> Path:
     add_body(
         doc,
         "Limitações: ausência de rótulos independentes na base eleitoral; uma única simulação publicada com "
-        "semente 42, cuja taxa de alterações coincide com a configuração nominal de 5%; parâmetros sem busca "
-        "de melhor configuração; ajuste e avaliação exploratória na própria amostra; correlação possível entre "
-        "participação do líder e HHI; influência da oferta de candidaturas sobre o HHI; pareamento "
-        "administrativo que não assegura estabilidade do eleitorado; 364 seções sem histórico completo; ajuste "
-        "global sem controle automático das diferenças municipais ou zonais; incerteza da geocodificação. O "
-        "gráfico de dispersão mostra apenas dois dos quatro atributos. Sem reamostragem, não se demonstrou "
-        "estabilidade. Os resultados não são prova de ilícito nem certificação de normalidade. A procedência "
-        "dos CSVs é verificada pelos metadados internos de ano, cargo e turno, além do nome dos arquivos."
+        "semente 42, cuja taxa de alterações coincide com a configuração nominal de 5% e cujo vetor de "
+        "atributos inclui taxa de comparecimento simulada (ausente no CSV real do TSE) sem reproduzir a "
+        "colinearidade empírica observada na base real (r = +0,913 entre participação do líder e HHI; "
+        "r = -0,579 entre os dois deltas históricos); parâmetros sem busca de melhor configuração; ajuste e "
+        "avaliação exploratória na própria amostra; influência da oferta de candidaturas sobre o HHI; "
+        "pareamento administrativo que não assegura estabilidade do eleitorado; 364 seções sem histórico "
+        "completo; ajuste global sem controle automático das diferenças municipais ou zonais; incerteza da "
+        "geocodificação. O gráfico de dispersão mostra apenas dois dos quatro atributos. Sem reamostragem, "
+        "não se demonstrou estabilidade. Os resultados não são prova de ilícito nem certificação de "
+        "normalidade. A procedência dos CSVs é verificada pelos metadados internos de ano, cargo e turno, "
+        "além do nome dos arquivos."
     )
 
     # ==================== 5. CONCLUSÃO ====================
@@ -784,7 +789,8 @@ def build_report() -> Path:
         doc,
         "A distribuição geográfica publicada mostra heterogeneidade dos alertas, condicionada aos atributos, "
         "parâmetros e ajuste global. A suíte de testes automatizados (pytest) confirma 13/13 testes aprovados "
-        "e os metadados internos dos CSVs do TSE foram conferidos quanto a ano, cargo e turno. Código e mapas: "
+        "e os metadados internos dos CSVs do TSE foram conferidos quanto a ano, cargo e turno. Código e mapas "
+        "estão públicos no repositório do projeto (PEREIRA, 2026): "
         "https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral. Trabalhos "
         "futuros: múltiplas sementes e tipos de alterações sintéticas, avaliação fora da amostra, análise de "
         "estabilidade por reamostragem, comparação de ajustes por território, conferência da geocodificação e "
@@ -793,29 +799,77 @@ def build_report() -> Path:
 
     # ==================== 6. REFERÊNCIAS BIBLIOGRÁFICAS (ABNT) ====================
     add_heading_1(doc, "6. REFERÊNCIAS BIBLIOGRÁFICAS")
-    refs = [
-        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2018 - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2018. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2018. Acesso em: 7 dez. 2026.",
-        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2022 - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2022. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2022. Acesso em: 7 dez. 2026.",
-        "BRASIL. Tribunal Superior Eleitoral (TSE). Repositório de Dados Eleitorais: Resultados das Eleições 2026 - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2026. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2026. Acesso em: 7 dez. 2026.",
-        "BREUNIG, M. M.; KRIEGEL, H.-P.; NG, R. T.; SANDER, J. LOF: Identifying Density-Based Local Outliers. In: ACM SIGMOD INTERNATIONAL CONFERENCE ON MANAGEMENT OF DATA, 2000, Dallas. Proceedings [...]. New York: ACM, 2000. p. 93–104.",
-        "HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. The Elements of Statistical Learning: Data Mining, Inference, and Prediction. 2. ed. New York: Springer, 2009.",
-        "HIRSCHMAN, A. O. The Paternity of an Index. The American Economic Review, v. 54, n. 5, p. 761–762, 1964.",
-        "JAMES, G.; WITTEN, D.; HASTIE, T.; TIBSHIRANI, R. An Introduction to Statistical Learning: with Applications in R. 2. ed. New York: Springer, 2021.",
-        "LIU, F. T.; TING, K. M.; ZHOU, Z.-H. Isolation Forest. In: IEEE INTERNATIONAL CONFERENCE ON DATA MINING (ICDM), 8., 2008, Pisa. Proceedings [...]. Piscataway: IEEE, 2008. p. 413–422.",
-        "PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. Journal of Machine Learning Research, v. 12, p. 2825–2830, 2011.",
-        "PEREIRA, C. A. Integridade Eleitoral e Detecção de Anomalias com IA: repositório de código-fonte, dados sintéticos e mapas interativos HTML. GitHub, 2026. Disponível em: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral. Visualização interativa (GitHub Pages): https://carlospe67.github.io/integridade-eleitoral-ia/projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html. Acesso em: 7 dez. 2026.",
-        "SCHÖLKOPF, B.; PLATT, J. C.; SHAWE-TAYLOR, J.; SMOLA, A. J.; WILLIAMSON, R. C. Estimating the Support of a High-Dimensional Distribution. Neural Computation, v. 13, n. 7, p. 1443–1471, 2001.",
+    # Cada referência é composta por segmentos (texto, bold, italic) conforme ABNT NBR 6023
+    refs_abnt: list[list[tuple[str, bool, bool]]] = [
+        [
+            ("BRASIL. Tribunal Superior Eleitoral (TSE). ", False, False),
+            ("Repositório de Dados Eleitorais: Resultados das Eleições 2018", True, False),
+            (" - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2018. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2018. Acesso em: 7 dez. 2026.", False, False),
+        ],
+        [
+            ("BRASIL. Tribunal Superior Eleitoral (TSE). ", False, False),
+            ("Repositório de Dados Eleitorais: Resultados das Eleições 2022", True, False),
+            (" - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2022. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2022. Acesso em: 7 dez. 2026.", False, False),
+        ],
+        [
+            ("BRASIL. Tribunal Superior Eleitoral (TSE). ", False, False),
+            ("Repositório de Dados Eleitorais: Resultados das Eleições 2026", True, False),
+            (" - Votação por seção eleitoral (RJ). Brasília, DF: TSE, 2026. Disponível em: https://dadosabertos.tse.jus.br/dataset/resultados-2026. Acesso em: 7 dez. 2026.", False, False),
+        ],
+        [
+            ("BREUNIG, M. M.; KRIEGEL, H.-P.; NG, R. T.; SANDER, J. LOF: Identifying Density-Based Local Outliers. In: ACM SIGMOD INTERNATIONAL CONFERENCE ON MANAGEMENT OF DATA, 2000, Dallas. ", False, False),
+            ("Proceedings", True, False),
+            (" [...]. New York: ACM, 2000. p. 93–104.", False, False),
+        ],
+        [
+            ("HASTIE, T.; TIBSHIRANI, R.; FRIEDMAN, J. ", False, False),
+            ("The Elements of Statistical Learning", True, False),
+            (": Data Mining, Inference, and Prediction. 2. ed. New York: Springer, 2009.", False, False),
+        ],
+        [
+            ("HIRSCHMAN, A. O. The Paternity of an Index. ", False, False),
+            ("The American Economic Review", True, False),
+            (", v. 54, n. 5, p. 761–762, 1964.", False, False),
+        ],
+        [
+            ("JAMES, G.; WITTEN, D.; HASTIE, T.; TIBSHIRANI, R. ", False, False),
+            ("An Introduction to Statistical Learning", True, False),
+            (": with Applications in R. 2. ed. New York: Springer, 2021.", False, False),
+        ],
+        [
+            ("LIU, F. T.; TING, K. M.; ZHOU, Z.-H. Isolation Forest. In: IEEE INTERNATIONAL CONFERENCE ON DATA MINING (ICDM), 8., 2008, Pisa. ", False, False),
+            ("Proceedings", True, False),
+            (" [...]. Piscataway: IEEE, 2008. p. 413–422.", False, False),
+        ],
+        [
+            ("PEDREGOSA, F. et al. Scikit-learn: Machine Learning in Python. ", False, False),
+            ("Journal of Machine Learning Research", True, False),
+            (", v. 12, p. 2825–2830, 2011.", False, False),
+        ],
+        [
+            ("PEREIRA, C. A. ", False, False),
+            ("Integridade Eleitoral e Detecção de Anomalias com IA", True, False),
+            (": repositório de código-fonte, dados sintéticos e mapas interativos HTML. Niterói: GitHub, 2026. Disponível em: https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral. Acesso em: 8 dez. 2026.", False, False),
+        ],
+        [
+            ("SCHÖLKOPF, B.; PLATT, J. C.; SHAWE-TAYLOR, J.; SMOLA, A. J.; WILLIAMSON, R. C. Estimating the Support of a High-Dimensional Distribution. ", False, False),
+            ("Neural Computation", True, False),
+            (", v. 13, n. 7, p. 1443–1471, 2001.", False, False),
+        ],
     ]
-    for ref in refs:
+    for segments in refs_abnt:
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.LEFT
         p.paragraph_format.space_after = Pt(6)
         p.paragraph_format.line_spacing = 1.15
         p.paragraph_format.left_indent = Cm(0.0)
-        r = p.add_run(ref)
-        r.font.name = "Arial"
-        r.font.size = Pt(10)
-        r.font.color.rgb = DARK
+        for text_seg, is_bold, is_italic in segments:
+            r = p.add_run(text_seg)
+            r.bold = is_bold
+            r.italic = is_italic
+            r.font.name = "Arial"
+            r.font.size = Pt(10)
+            r.font.color.rgb = DARK
 
     out_docx = rel_dir / "Relatorio_Final_IA_Carlos_Augusto_Pereira.docx"
     doc.save(str(out_docx))
