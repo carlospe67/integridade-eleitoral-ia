@@ -24,12 +24,6 @@ def create_base_map(location: list[float], zoom_start: int = 12) -> folium.Map:
         name="Google Maps (Satélite + Ruas)",
         max_zoom=20,
     ).add_to(m)
-    folium.TileLayer(
-        tiles="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        attr="&copy; OpenStreetMap contributors &copy; CARTO",
-        name="Mapa Claro (CARTO Positron)",
-        max_zoom=19,
-    ).add_to(m)
     return m
 
 

@@ -31,25 +31,19 @@ ZONE_COORDS: dict[int, tuple[float, float, str]] = {
 
 
 def create_base_map(location: list[float], zoom_start: int = 11) -> folium.Map:
-    """Cria mapa Folium com provedores de tiles compatíveis com abertura local (file://)."""
+    """Cria mapa Folium com camadas do Google Maps (Ruas e Satélite)."""
     m = folium.Map(location=location, zoom_start=zoom_start, tiles=None)
     folium.TileLayer(
-        tiles="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        attr="&copy; OpenStreetMap contributors &copy; CARTO",
-        name="Mapa Claro (CARTO Positron)",
-        max_zoom=19,
+        tiles="https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}",
+        attr="Map data &copy; Google",
+        name="Google Maps (Ruas)",
+        max_zoom=20,
     ).add_to(m)
     folium.TileLayer(
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
-        attr="Tiles &copy; Esri",
-        name="Ruas (Esri World Street Map)",
-        max_zoom=19,
-    ).add_to(m)
-    folium.TileLayer(
-        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-        attr="Tiles &copy; Esri",
-        name="Satélite (Esri Imagery)",
-        max_zoom=19,
+        tiles="https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}",
+        attr="Map data &copy; Google",
+        name="Google Maps (Satélite + Ruas)",
+        max_zoom=20,
     ).add_to(m)
     return m
 

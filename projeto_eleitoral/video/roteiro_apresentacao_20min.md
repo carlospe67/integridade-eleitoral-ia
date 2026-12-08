@@ -6,7 +6,7 @@ Base: versão pública consultada do projeto em 07/12/2026. Revisão de comunica
 
 ## Orientação de gravação
 
-São 19 slides. Reserve de 22 a 25 minutos, ajustando o ritmo após um ensaio cronometrado: o texto não garante essa duração. Explique os mecanismos com calma, aponte os eixos dos gráficos e faça pausas entre dados sintéticos e dados eleitorais. Não leia todas as células das tabelas. Os mapas são visualizações de resultados: coordenadas não fazem parte dos quatro atributos do pipeline real consultado. Prefira uma demonstração geral, sem destacar nomes de escolas como locais suspeitos. Se os mapas não abrirem, continue com as figuras estáticas. Não afirme que executou testes que ainda não conferiu.
+São 20 slides. Reserve de 22 a 25 minutos, ajustando o ritmo após um ensaio cronometrado: o texto não garante essa duração. Explique os mecanismos com calma, aponte os eixos dos gráficos e faça pausas entre dados sintéticos e dados eleitorais. Não leia todas as células das tabelas. Os mapas são visualizações de resultados: coordenadas não fazem parte dos quatro atributos do pipeline real consultado. Prefira uma demonstração geral, sem destacar nomes de escolas como locais suspeitos. Se os mapas não abrirem, continue com as figuras estáticas. Não afirme que executou testes que ainda não conferiu.
 
 ## Slide 1 - Capa
 
@@ -82,7 +82,11 @@ As principais limitações são ausência de rótulos eleitorais independentes, 
 
 ## Slide 19 - Conclusão
 
-O principal aprendizado é que três algoritmos podem observar os mesmos dados por mecanismos diferentes e produzir conjuntos distintos de alertas. O benchmark sintético permite medir erros conhecidos no cenário construído. Nos dados eleitorais, os resultados permanecem exploratórios e o consenso é somente uma regra de seleção. O projeto se conecta à ementa pelo estudo de aprendizagem de máquina, avaliação de modelos e visualização. O código e os entregáveis estão no repositório indicado. Como continuidade, proponho ampliar os cenários de teste e avaliar a estabilidade dos métodos. O resultado mais importante da disciplina é compreender o que cada algoritmo mede - e o que ele não permite concluir. Muito obrigado pela atenção.
+O principal aprendizado é que três algoritmos podem observar os mesmos dados por mecanismos diferentes e produzir conjuntos distintos de alertas. O benchmark sintético permite medir erros conhecidos no cenário construído. Nos dados eleitorais, os resultados permanecem exploratórios e o consenso é somente uma regra de seleção. O projeto se conecta à ementa pelo estudo de aprendizagem de máquina, avaliação de modelos e visualização. O código e os entregáveis estão no repositório indicado, com link direto para o mapa interativo. Como continuidade, proponho ampliar os cenários de teste e avaliar a estabilidade dos métodos.
+
+## Slide 20 - Demonstração do Mapa Interativo (HTML / Google Maps)
+
+Para encerrar, deixo esta visão do mapa interativo em HTML publicado no repositório. Nele podemos navegar sobre as camadas do Google Maps, alternando entre visualização de ruas e satélite, e filtrar os 272 locais de votação reais com histórico completo por nível de consenso: sem consenso majoritário em azul, consenso parcial de dois modelos em laranja e consenso unânime dos três modelos em vermelho. Ao clicar em qualquer marcador, o painel exibe o endereço oficial do TSE, a quantidade de seções pareadas, o HHI mediano, a participação do candidato mais votado, a variação histórica e um link direto para abrir o ponto no Google Maps. Reforço mais uma vez que esta ferramenta serve apenas para visualizar espacialmente os resultados exploratórios dos algoritmos, sem atribuir irregularidades a qualquer escola ou território. O resultado mais importante da disciplina é compreender o que cada algoritmo mede - e o que ele não permite concluir. Muito obrigado pela atenção.
 
 ## Checklist antes de gravar
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from pptx import Presentation
@@ -18,7 +19,72 @@ TEAL = RGBColor(0x2E, 0x8B, 0x57)
 LIGHT_BG = RGBColor(0xF4, 0xF7, 0xFA)
 DARK_TEXT = RGBColor(0x22, 0x22, 0x22)
 MUTED = RGBColor(0x5A, 0x65, 0x70)
+LINK_BLUE = RGBColor(0x0B, 0x57, 0xD0)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+
+
+def load_slide_notes(roteiro_path: Path) -> dict[int, str]:
+    """Extrai os textos de narração por slide a partir de video/roteiro_apresentacao_20min.md."""
+    text = roteiro_path.read_text(encoding="utf-8")
+    pattern = re.compile(r"^##\s+Slide\s+(\d+)\s*[-–]\s*([^\n]+)\n+(.*?)(?=^##\s+|\Z)", re.M | re.S)
+    notes: dict[int, str] = {}
+    for m in pattern.finditer(text):
+        num = int(m.group(1))
+        heading = m.group(2).strip()
+        body = m.group(3).strip()
+        notes[num] = f"Slide {num} - {heading}\n\n{body}"
+    return notes
+
+
+def set_speaker_notes(slide, note_text: str) -> None:
+    if not note_text:
+        return
+    notes_slide = slide.notes_slide
+    tf = notes_slide.notes_text_frame
+    tf.text = note_text
+
+
+def add_hyperlink_bullets(
+    slide,
+    left: float,
+    top: float,
+    width: float,
+    height: float,
+    items: list[tuple[str, str, str | None]],
+    font_size: int = 13.5,
+) -> None:
+    tb = slide.shapes.add_textbox(Inches(left), Inches(top), Inches(width), Inches(height))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    for idx, (bold_part, text_part, url) in enumerate(items):
+        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
+        p.space_after = Pt(10)
+        p.line_spacing = 1.2
+        r0 = p.add_run()
+        r0.text = "▸ "
+        r0.font.name = "Arial"
+        r0.font.size = Pt(font_size)
+        r0.font.bold = True
+        r0.font.color.rgb = ACCENT
+
+        if bold_part:
+            r1 = p.add_run()
+            r1.text = bold_part
+            r1.font.name = "Arial"
+            r1.font.size = Pt(font_size)
+            r1.font.bold = True
+            r1.font.color.rgb = DARK_TEXT
+
+        r2 = p.add_run()
+        r2.text = text_part
+        r2.font.name = "Arial"
+        r2.font.size = Pt(font_size)
+        if url:
+            r2.font.color.rgb = LINK_BLUE
+            r2.font.underline = True
+            r2.hyperlink.address = url
+        else:
+            r2.font.color.rgb = DARK_TEXT
 
 
 def add_header(slide, title: str, subtitle: str | None, logo_path: Path, slide_num: int, total: int) -> None:
@@ -174,7 +240,13 @@ def build_presentation() -> Path:
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
-    TOTAL = 19
+    TOTAL = 20
+    slide_notes = load_slide_notes(project_root / "video" / "roteiro_apresentacao_20min.md")
+    repo_url = "https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral"
+    map_html_url = (
+        "https://carlospe67.github.io/integridade-eleitoral-ia/"
+        "projeto_eleitoral/outputs/final_3models/figures/mapa_interativo_locais_reais_tse2026.html"
+    )
 
     # ---------- SLIDE 1: CAPA ----------
     s1 = prs.slides.add_slide(blank)
@@ -453,20 +525,35 @@ def build_presentation() -> Path:
     # ---------- SLIDE 19: CONCLUSÃO E REPOSITÓRIO ----------
     s18 = prs.slides.add_slide(blank)
     add_header(s18, "6. Conclusão, Repositório Público e Trabalhos Futuros", "Síntese dos achados, reprodutibilidade no GitHub e visualização interativa", logo_path, 19, TOTAL)
-    add_bullets(s18, 0.75, 1.30, 11.8, 3.5, [
+    add_bullets(s18, 0.75, 1.30, 11.8, 3.3, [
         ("Aprendizado principal: ", "No cenário publicado: LOF F1=1,00; IF F1=0,90; SVM F1=0,38. Na base eleitoral: 51 alertas unânimes, sem gabarito."),
         ("Interpretação territorial: ", "Diferenças descritivas dependem dos atributos e do ajuste global; mapas não validam os alertas."),
         ("Execução e documentação: ", "Código e materiais públicos; suíte pytest conferida (13/13 aprovados) e metadados dos CSVs validados."),
     ], font_size=15.5)
-    add_bullets(s18, 0.75, 4.75, 11.8, 2.2, [
-        ("Repositório GitHub: ", "https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral"),
-        ("Mapa Interativo (HTML): ", "mapa_interativo_locais_reais_tse2026.html (Google Maps + popups por escola, disponível no repositório)."),
-        ("Trabalhos futuros: ", "Múltiplas sementes, estabilidade por reamostragem, avaliação fora da amostra e controle territorial."),
+    add_hyperlink_bullets(s18, 0.75, 4.65, 11.8, 2.3, [
+        ("Repositório GitHub: ", repo_url, repo_url),
+        ("Mapa Interativo (HTML - clique para abrir): ", "Abrir mapa interativo dos 272 locais reais (Google Maps)", map_html_url),
+        ("Trabalhos futuros: ", "Múltiplas sementes, estabilidade por reamostragem, avaliação fora da amostra e controle territorial.", None),
+    ], font_size=14)
+
+    # ---------- SLIDE 20: DEMONSTRAÇÃO DO MAPA INTERATIVO ----------
+    s20 = prs.slides.add_slide(blank)
+    add_header(s20, "Demonstração do Mapa Interativo (HTML / Google Maps)", "Visualização exploratória dos 272 locais de votação reais com camadas do Google Maps", logo_path, 20, TOTAL)
+    s20.shapes.add_picture(str(fig_dir / "fig8_demo_mapa_interativo_html.jpg"), Inches(0.55), Inches(1.18), width=Inches(8.55))
+    add_hyperlink_bullets(s20, 9.35, 1.45, 3.55, 5.2, [
+        ("Camadas do mapa: ", "Google Maps (Ruas) e Google Maps (Satélite + Ruas), com filtros por nível de consenso.", None),
+        ("Popup detalhado: ", "Exibe escola, endereço oficial do TSE, seções pareadas, HHI mediano, participação líder, ΔHHI e link para o Google Maps.", None),
+        ("Caráter exploratório: ", "Ferramenta de visualização de resultados - não atribui irregularidade a escolas ou territórios.", None),
+        ("Acesso direto: ", "Clique aqui para abrir o mapa HTML interativo", map_html_url),
     ], font_size=13.5)
+
+    # Injeta a narração do roteiro nas Anotações (Speaker Notes) de todos os 20 slides
+    for idx, slide in enumerate(prs.slides, start=1):
+        set_speaker_notes(slide, slide_notes.get(idx, ""))
 
     out_pptx = slides_dir / "Apresentacao_IA_Carlos_Augusto_Pereira.pptx"
     prs.save(str(out_pptx))
-    print(f"Apresentação PPTX gerada com sucesso em: {out_pptx} ({TOTAL} slides)")
+    print(f"Apresentação PPTX gerada com sucesso em: {out_pptx} ({TOTAL} slides, {len(slide_notes)} anotações)")
     return out_pptx
 
 
