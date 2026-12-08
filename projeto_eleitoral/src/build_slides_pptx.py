@@ -240,7 +240,7 @@ def build_presentation() -> Path:
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(7.5)
     blank = prs.slide_layouts[6]
-    TOTAL = 20
+    TOTAL = 21
     slide_notes = load_slide_notes(project_root / "video" / "roteiro_apresentacao_20min.md")
     repo_url = "https://github.com/carlospe67/integridade-eleitoral-ia/tree/master/projeto_eleitoral"
     map_html_url = (
@@ -411,9 +411,17 @@ def build_presentation() -> Path:
         ("Critério de Consenso Unânime (3 de 3): ", "Três votos: subconjunto mais restritivo, sem prova de irregularidade."),
     ], font_size=16)
 
-    # ---------- SLIDE 8: MÉTRICAS DE AVALIAÇÃO ----------
+    # ---------- SLIDE 8: NIVELAMENTO VISUAL DOS 3 ALGORITMOS ----------
+    s8_vis = prs.slides.add_slide(blank)
+    add_header(s8_vis, "Nivelamento Visual: Como Cada Algoritmo Enxerga os Dados", "Exemplo didático ilustrativo (2D): três fronteiras distintas sobre exatamente os mesmos pontos", logo_path, 8, TOTAL)
+    s8_vis.shapes.add_picture(str(fig_dir / "fig_nivelamento_3modelos.png"), Inches(0.42), Inches(1.18), width=Inches(12.5))
+    add_bullets(s8_vis, 0.65, 5.75, 12.1, 1.35, [
+        ("Por que comparar os três? ", "Isolation Forest isola por cortes globais; LOF cria 'ilhas' de densidade local; One-Class SVM ajusta uma fronteira suave que pode capturar pontos de borda."),
+    ], font_size=14.5)
+
+    # ---------- SLIDE 9: MÉTRICAS DE AVALIAÇÃO ----------
     s8 = prs.slides.add_slide(blank)
-    add_header(s8, "3.4 Estratégia de Avaliação e Métricas", "Avaliação em duas camadas: benchmark supervisionado + consistência empírica", logo_path, 8, TOTAL)
+    add_header(s8, "3.4 Estratégia de Avaliação e Métricas", "Avaliação em duas camadas: benchmark supervisionado + consistência empírica", logo_path, 9, TOTAL)
     add_bullets(s8, 0.7, 1.4, 5.7, 5.2, [
         ("Camada 1 - Benchmark Sintético (com ground truth):", ""),
         ("Acurácia, Precisão e Recall: ", "Medem acerto global, pureza dos alertas e cobertura das anomalias injetadas."),
@@ -422,19 +430,19 @@ def build_presentation() -> Path:
     ], font_size=15.5)
     add_bullets(s8, 6.75, 1.4, 5.9, 5.2, [
         ("Camada 2 - Dados Reais do TSE (não supervisionado):", ""),
-        ("Similaridade de Jaccard: ", "Sobreposição discreta entre os conjuntos de outliers de cada par de modelos."),
+        ("Similaridade de Jaccard: ", "Sobreposição discreta (interseção / união) entre os alertas de cada par de modelos."),
         ("Correlação de Spearman (ρ): ", "Concordância monotônica entre os rankings contínuos de escores (com p-valor)."),
         ("Análise de Sensibilidade: ", "Efeito dos parâmetros de 1%, 3% e 5%; não comprova estabilidade."),
     ], font_size=15.5)
 
-    # ---------- SLIDE 9: BENCHMARK SINTÉTICO - RESULTADOS ----------
+    # ---------- SLIDE 10: BENCHMARK SINTÉTICO - RESULTADOS ----------
     s9 = prs.slides.add_slide(blank)
-    add_header(s9, "4.1 Benchmark Sintético - Comparação Quantitativa", "Resultados deste cenário sintético e destas configurações - não superioridade geral", logo_path, 9, TOTAL)
+    add_header(s9, "4.1 Benchmark Sintético - Comparação Quantitativa", "Resultados deste cenário sintético e destas configurações - não superioridade geral", logo_path, 10, TOTAL)
     s9.shapes.add_picture(str(fig_dir / "fig1_benchmark_sintetico_modelos.png"), Inches(0.55), Inches(1.18), width=Inches(12.2))
 
-    # ---------- SLIDE 10: BENCHMARK SINTÉTICO - MAPA ----------
+    # ---------- SLIDE 11: BENCHMARK SINTÉTICO - MAPA ----------
     s10 = prs.slides.add_slide(blank)
-    add_header(s10, "4.1 Benchmark Sintético - Mapa Espacial de Detecção", "Visualização controlada em Niterói e São Gonçalo (9/10 anomalias capturadas pelo consenso)", logo_path, 10, TOTAL)
+    add_header(s10, "4.1 Benchmark Sintético - Mapa Espacial de Detecção", "Visualização controlada em Niterói e São Gonçalo (9/10 anomalias capturadas pelo consenso)", logo_path, 11, TOTAL)
     s10.shapes.add_picture(str(fig_dir / "fig2_mapa_sintetico_deteccao.png"), Inches(0.65), Inches(1.15), height=Inches(5.75))
     add_bullets(s10, 9.55, 1.65, 3.4, 4.8, [
         ("LOF neste cenário: ", "F1 = 1,00; 0 FP e 0 FN."),
@@ -443,9 +451,9 @@ def build_presentation() -> Path:
         ("Consenso ≥2/3: ", "F1 = 0,90; 1 FP e 1 FN. Resultado restrito à simulação."),
     ], font_size=14)
 
-    # ---------- SLIDE 11: DADOS REAIS - DESCRITIVA ----------
+    # ---------- SLIDE 12: DADOS REAIS - DESCRITIVA ----------
     s11 = prs.slides.add_slide(blank)
-    add_header(s11, "4.2 Dados Reais TSE (2026) - Panorama por Município", "1º turno para Governador em Niterói e São Gonçalo (3.346 seções)", logo_path, 11, TOTAL)
+    add_header(s11, "4.2 Dados Reais TSE (2026) - Panorama por Município", "1º turno para Governador em Niterói e São Gonçalo (3.346 seções)", logo_path, 12, TOTAL)
     add_table(s11, 0.65, 1.4, 12.0, 2.2,
               ["Município", "Seções", "Votos Válidos", "Brancos", "Nulos", "Share Mediano", "HHI Mediano", "ΔHHI (26–22)"],
               [
@@ -459,9 +467,9 @@ def build_presentation() -> Path:
         ("Implicação metodológica: ", "O ajuste é global: não controla automaticamente diferenças entre municípios e zonas."),
     ], font_size=15.5)
 
-    # ---------- SLIDE 12: EVOLUÇÃO HISTÓRICA DO HHI ----------
+    # ---------- SLIDE 13: EVOLUÇÃO HISTÓRICA DO HHI ----------
     s12 = prs.slides.add_slide(blank)
-    add_header(s12, "4.2 Evolução Histórica da Concentração (2018–2026)", "O HHI mediano praticamente dobrou em 8 anos nas 2.982 seções pareadas", logo_path, 12, TOTAL)
+    add_header(s12, "4.2 Evolução Histórica da Concentração (2018–2026)", "O HHI mediano praticamente dobrou em 8 anos nas 2.982 seções pareadas", logo_path, 13, TOTAL)
     s12.shapes.add_picture(str(fig_dir / "fig3_evolucao_historica_hhi.png"), Inches(0.55), Inches(1.25), width=Inches(8.85))
     add_bullets(s12, 9.65, 1.75, 3.25, 4.7, [
         ("Niterói (n=1.135): ", "0,2298 (2018) → 0,3207 (2022) → 0,4411 (2026)."),
@@ -469,9 +477,9 @@ def build_presentation() -> Path:
         ("Caudas superiores: ", "Outliers visíveis atingem HHI > 0,60 em 2026."),
     ], font_size=14)
 
-    # ---------- SLIDE 13: COMPARAÇÃO DOS 3 MODELOS NOS DADOS REAIS ----------
+    # ---------- SLIDE 14: COMPARAÇÃO DOS 3 MODELOS NOS DADOS REAIS ----------
     s13 = prs.slides.add_slide(blank)
-    add_header(s13, "4.3 Comparação dos 3 Modelos nos Dados Reais (TSE)", "Resumo quantitativo dos alertas individuais e por consenso (n = 2.982 seções)", logo_path, 13, TOTAL)
+    add_header(s13, "4.3 Comparação dos 3 Modelos nos Dados Reais (TSE)", "Resumo quantitativo dos alertas individuais e por consenso (n = 2.982 seções)", logo_path, 14, TOTAL)
     add_table(s13, 0.65, 1.35, 12.0, 3.25,
               ["Modelo / Critério", "Outliers", "% da Base", "HHI Mediano", "ΔHHI Mediano", "Share Mediano"],
               [
@@ -486,24 +494,24 @@ def build_presentation() -> Path:
         ("Lista mais restritiva: ", "51 seções no consenso unânime (1,71%). Consenso não mede correção dos alertas."),
     ], font_size=15.5)
 
-    # ---------- SLIDE 14: DISPERSÃO DE CONSENSO ----------
+    # ---------- SLIDE 15: DISPERSÃO DE CONSENSO ----------
     s14 = prs.slides.add_slide(blank)
-    add_header(s14, "4.3 Mapa de Dispersão: HHI vs. Variação Histórica", "Projeção de dois atributos: o modelo utiliza quatro; nem todo alerta aparece isolado", logo_path, 14, TOTAL)
+    add_header(s14, "4.3 Mapa de Dispersão: HHI vs. Variação Histórica", "Projeção de dois atributos: o modelo utiliza quatro; nem todo alerta aparece isolado", logo_path, 15, TOTAL)
     s14.shapes.add_picture(str(fig_dir / "fig4_dispersao_consenso_3modelos.png"), Inches(1.45), Inches(1.12), height=Inches(5.85))
 
-    # ---------- SLIDE 15: CONCORDÂNCIA E SENSIBILIDADE ----------
+    # ---------- SLIDE 16: CONCORDÂNCIA E SENSIBILIDADE ----------
     s15 = prs.slides.add_slide(blank)
-    add_header(s15, "4.3 Concordância entre Modelos e Sensibilidade", "Concordância e sensibilidade não são prova de correção ou estabilidade", logo_path, 15, TOTAL)
+    add_header(s15, "4.3 Concordância entre Modelos e Sensibilidade", "Concordância e sensibilidade não são prova de correção ou estabilidade", logo_path, 16, TOTAL)
     s15.shapes.add_picture(str(fig_dir / "fig5_concordancia_sensibilidade.png"), Inches(0.55), Inches(1.22), width=Inches(12.2))
 
-    # ---------- SLIDE 16: MAPA GEOGRÁFICO POR ZONA ELEITORAL ----------
+    # ---------- SLIDE 17: MAPA GEOGRÁFICO POR ZONA ELEITORAL ----------
     s16 = prs.slides.add_slide(blank)
-    add_header(s16, "4.4 Distribuição Geográfica por Zona Eleitoral (TSE 2026)", "Zonas 132 e 133 de São Gonçalo concentram 82,1% dos alertas unânimes do município", logo_path, 16, TOTAL)
+    add_header(s16, "4.4 Distribuição Geográfica por Zona Eleitoral (TSE 2026)", "Zonas 132 e 133 de São Gonçalo concentram 82,1% dos alertas unânimes do município", logo_path, 17, TOTAL)
     s16.shapes.add_picture(str(fig_dir / "fig6_mapa_zonas_niteroi_sg.png"), Inches(0.45), Inches(1.12), width=Inches(12.4))
 
-    # ---------- SLIDE 17: MAPA DOS 272 LOCAIS DE VOTAÇÃO REAIS GEOCODIFICADOS ----------
+    # ---------- SLIDE 18: MAPA DOS 272 LOCAIS DE VOTAÇÃO REAIS GEOCODIFICADOS ----------
     s17_geo = prs.slides.add_slide(blank)
-    add_header(s17_geo, "4.4 Mapa dos Locais de Votação Reais Geocodificados", "283 locais geocodificados; 272 com histórico - cobertura não garante exatidão", logo_path, 17, TOTAL)
+    add_header(s17_geo, "4.4 Mapa dos Locais de Votação Reais Geocodificados", "283 locais geocodificados; 272 com histórico - cobertura não garante exatidão", logo_path, 18, TOTAL)
     s17_geo.shapes.add_picture(str(fig_dir / "fig7_mapa_locais_reais_tse2026.png"), Inches(0.55), Inches(1.15), height=Inches(5.75))
     add_bullets(s17_geo, 9.55, 1.55, 3.45, 5.2, [
         ("35 locais (vermelho): ", "Pelo menos 1 seção em consenso unânime (3/3)."),
@@ -512,9 +520,9 @@ def build_presentation() -> Path:
         ("Mapa Interativo HTML: ", "Publicado no GitHub com camadas do Google Maps (Ruas/Satélite) e popup por escola."),
     ], font_size=13.5)
 
-    # ---------- SLIDE 18: LIMITAÇÕES E CONSIDERAÇÕES ÉTICAS ----------
+    # ---------- SLIDE 19: LIMITAÇÕES E CONSIDERAÇÕES ÉTICAS ----------
     s17 = prs.slides.add_slide(blank)
-    add_header(s17, "5. Limitações do Estudo e Considerações Éticas", "Transparência metodológica e responsabilidade no uso de IA em dados públicos", logo_path, 18, TOTAL)
+    add_header(s17, "5. Limitações do Estudo e Considerações Éticas", "Transparência metodológica e responsabilidade no uso de IA em dados públicos", logo_path, 19, TOTAL)
     add_bullets(s17, 0.75, 1.35, 11.8, 5.4, [
         ("Pareamento histórico (89,1%): ", "Rezoneamentos e criação/extinção de seções deixam 364 seções fora da série de 3 pleitos (sem imputação artificial)."),
         ("Oferta de candidaturas: ", "Mudanças no número de candidatos competitivos entre 2018, 2022 e 2026 afetam diretamente o nível basal do HHI."),
@@ -522,11 +530,11 @@ def build_presentation() -> Path:
         ("Limite ético inegociável: ", "Outliers estatísticos são descritivos e exploratórios - nunca devem ser apresentados como acusação, prova de crime ou estigma territorial."),
     ], font_size=16)
 
-    # ---------- SLIDE 19: CONCLUSÃO E REPOSITÓRIO ----------
+    # ---------- SLIDE 20: CONCLUSÃO E REPOSITÓRIO ----------
     s18 = prs.slides.add_slide(blank)
-    add_header(s18, "6. Conclusão, Repositório Público e Trabalhos Futuros", "Síntese dos achados, reprodutibilidade no GitHub e visualização interativa", logo_path, 19, TOTAL)
+    add_header(s18, "6. Conclusão, Repositório Público e Trabalhos Futuros", "Síntese dos achados, reprodutibilidade no GitHub e visualização interativa", logo_path, 20, TOTAL)
     add_bullets(s18, 0.75, 1.30, 11.8, 3.3, [
-        ("Aprendizado principal: ", "No cenário publicado: LOF F1=1,00; IF F1=0,90; SVM F1=0,38. Na base eleitoral: 51 alertas unânimes, sem gabarito."),
+        ("Aprendizado principal: ", "Na simulação publicada: LOF F1=1,00; IF F1=0,90; SVM F1=0,38. Na base eleitoral: 51 alertas unânimes, sem gabarito."),
         ("Interpretação territorial: ", "Diferenças descritivas dependem dos atributos e do ajuste global; mapas não validam os alertas."),
         ("Execução e documentação: ", "Código e materiais públicos; suíte pytest conferida (13/13 aprovados) e metadados dos CSVs validados."),
     ], font_size=15.5)
@@ -536,9 +544,9 @@ def build_presentation() -> Path:
         ("Trabalhos futuros: ", "Múltiplas sementes, estabilidade por reamostragem, avaliação fora da amostra e controle territorial.", None),
     ], font_size=14)
 
-    # ---------- SLIDE 20: DEMONSTRAÇÃO DO MAPA INTERATIVO ----------
+    # ---------- SLIDE 21: DEMONSTRAÇÃO DO MAPA INTERATIVO ----------
     s20 = prs.slides.add_slide(blank)
-    add_header(s20, "Demonstração do Mapa Interativo (HTML / Google Maps)", "Visualização exploratória dos 272 locais de votação reais com camadas do Google Maps", logo_path, 20, TOTAL)
+    add_header(s20, "Demonstração do Mapa Interativo (HTML / Google Maps)", "Visualização exploratória dos 272 locais de votação reais com camadas do Google Maps", logo_path, 21, TOTAL)
     s20.shapes.add_picture(str(fig_dir / "fig8_demo_mapa_interativo_html.jpg"), Inches(0.55), Inches(1.18), width=Inches(8.55))
     add_hyperlink_bullets(s20, 9.35, 1.45, 3.55, 5.2, [
         ("Camadas do mapa: ", "Google Maps (Ruas) e Google Maps (Satélite + Ruas), com filtros por nível de consenso.", None),
